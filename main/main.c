@@ -17,6 +17,8 @@
 
 #define BUFFER_SIZE  32
 
+static float tempdata = 0.0;
+
 esp_err_t i2c_init(void)
 {
     i2c_config_t conf = {
@@ -50,12 +52,14 @@ esp_err_t send_command_string(uint8_t addr, const char *cmd)
     return i2c_master_write_to_device(I2C_MASTER_PORT, addr, buffer, len + 1, pdMS_TO_TICKS(100));
 }
 
-
 void read_data(uint8_t addr)
 {
     uint8_t data[BUFFER_SIZE] = {0};
     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
     printf("%s", (char*)data);
+    if (addr == T_ADDR) {
+        tempdata = atof((char*)data);
+    }
 }
 
 void read_ec_data(uint8_t addr)
@@ -78,7 +82,6 @@ void read_ec_data(uint8_t addr)
 void app_main(void)
 {
 
-
     i2c_init();
     vTaskDelay(pdMS_TO_TICKS(100)); // wait for sensor to initialize
 
@@ -98,30 +101,34 @@ void app_main(void)
     while (1)
     {
 
-    
     send_command(T_ADDR);
-    send_command(PH_ADDR);
-    send_command(EC_ADDR);
-    send_command(DO_ADDR);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    read_data(T_ADDR);
+        
+    char temp_cmd[BUFFER_SIZE];
+    snprintf(temp_cmd, sizeof(temp_cmd), "RT,%.2f", tempdata);
+
+    send_command_string(PH_ADDR,temp_cmd);
+    send_command_string(EC_ADDR,temp_cmd);
+    send_command_string(DO_ADDR,temp_cmd);
 
     vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
     
-   
+    printf(" ");
     printf("pH: ");
     read_data(PH_ADDR);
     printf(" ");
     read_ec_data(EC_ADDR);
     printf(" ");
-    printf("T: ");
-    read_data(T_ADDR);
-    printf(" ");
     printf("DO: ");
     read_data(DO_ADDR);
     printf("\n");
     vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
+
     }
     
 
 
-
 }
+
+
