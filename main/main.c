@@ -4,6 +4,7 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "lora.h"
 
 #define I2C_MASTER_SCL_IO           22      // set your SCL pin
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
