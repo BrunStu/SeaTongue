@@ -62,6 +62,29 @@ void read_data(uint8_t addr)
     }
 }
 
+// void read_ec_data(uint8_t addr)
+// {
+//     uint8_t data[BUFFER_SIZE] = {0};
+//     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
+
+//     char *token;
+//     char *rest = (char*)data;
+//     const char *labels[] = {"EC", "TDS", "S", "SG"};
+//     int i = 0;
+
+//     token = strtok(rest, ",");
+//     while (token != NULL && i < 4) {
+//         int value = atoi(token); // convert to integer
+//         value = value / 2;       // <-- divide by 2 ONLY
+//         printf("%s: %d ", labels[i], value);
+
+//         token = strtok(NULL, ",");
+//         i++;
+//     }
+// }
+
+
+
 void read_ec_data(uint8_t addr)
 {
     uint8_t data[BUFFER_SIZE] = {0};
@@ -85,12 +108,22 @@ void app_main(void)
     i2c_init();
     vTaskDelay(pdMS_TO_TICKS(100)); // wait for sensor to initialize
 
+    // for (size_t i = 0; i < 10; i++)
+    // {
+    //       send_command_string(DO_ADDR, "Cal");
+    //     vTaskDelay(pdMS_TO_TICKS(1300));
+    //     printf("%d", i);
+    // }
+    
+
+    
     
     //     while(1)
     // {
+    //   send_command_string(EC_ADDR, "Cal,?");
+    //     vTaskDelay(pdMS_TO_TICKS(600));
 
-    //     send_command_string(EC_ADDR, "O,?");
-    //     vTaskDelay(pdMS_TO_TICKS(300)); // wait for sensor to respond
+    //    // wait for sensor to respond
     //     printf("EC: ");
     //     read_data(EC_ADDR); // read response
     //     printf("\n");
