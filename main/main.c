@@ -5,6 +5,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lora.h"
+#include "esp_task_wdt.h"   // Add this include to control watchdog
 
 #define I2C_MASTER_SCL_IO           22      // set your SCL pin
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
@@ -76,53 +77,75 @@ void read_ec_data(uint8_t addr)
     }
 }
 
+void read_data_to_buffer(uint8_t addr, char *buf)
+{
+    uint8_t data[BUFFER_SIZE] = {0};
+    i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
+    strcpy(buf, (char*)data);  // store data in buf
+}
+
+void read_ec_to_buffer(uint8_t addr, char *buf)
+{
+    uint8_t data[BUFFER_SIZE] = {0};
+    i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
+    strcpy(buf, (char*)data); // stores full EC,TDS,S,SG string
+}
+
 void app_main(void)
 {
-
+    // --- DISABLE TASK WATCHDOG ---
+    esp_task_wdt_deinit();   // watchdog is now disabled
 
     i2c_init();
-    vTaskDelay(pdMS_TO_TICKS(100)); // wait for sensor to initialize
-
     
-    //     while(1)
-    // {
-
-    //     send_command_string(EC_ADDR, "O,?");
-    //     vTaskDelay(pdMS_TO_TICKS(300)); // wait for sensor to respond
-    //     printf("EC: ");
-    //     read_data(EC_ADDR); // read response
-    //     printf("\n");
-
-    //     vTaskDelay(pdMS_TO_TICKS(2000)); // delay between readings
-    // }
+    if (!lora_init()) {
+        printf("LoRa init failed!\n");
+        while(1);
+    }
+    lora_set_frequency(868e6);
+    lora_enable_crc();
+    lora_set_tx_power(14);
+    vTaskDelay(pdMS_TO_TICKS(500)); // wait for sensor to initialize
+    
+    char ph[BUFFER_SIZE];
+    char ec[BUFFER_SIZE];
+    char t[BUFFER_SIZE];
+    char do_val[BUFFER_SIZE];
+    char message[128];
    
     while (1)
     {
+        send_command(T_ADDR);
+        send_command(PH_ADDR);
+        send_command(EC_ADDR);
+        send_command(DO_ADDR);
 
-    
-    send_command(T_ADDR);
-    send_command(PH_ADDR);
-    send_command(EC_ADDR);
-    send_command(DO_ADDR);
+        vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
+        
+        read_data_to_buffer(PH_ADDR, ph);
+        read_ec_to_buffer(EC_ADDR, ec);
+        read_data_to_buffer(T_ADDR, t);
+        read_data_to_buffer(DO_ADDR, do_val);
 
-    vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
-    
-   
-    printf("pH: ");
-    read_data(PH_ADDR);
-    printf(" ");
-    read_ec_data(EC_ADDR);
-    printf(" ");
-    printf("T: ");
-    read_data(T_ADDR);
-    printf(" ");
-    printf("DO: ");
-    read_data(DO_ADDR);
-    printf("\n");
-    vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
+        snprintf(message, sizeof(message), "%s,%s,%s,%s", ph, ec, t, do_val);
+
+        // Send via LoRa
+        lora_send_packet((uint8_t*)message, strlen(message));
+        printf("LoRa Sent -> %s\n", message);
+        lora_reset
+        vTaskDelay(pdMS_TO_TICKS(2000));
+       
+        printf("pH: ");
+        read_data(PH_ADDR);
+        printf(" ");
+        read_ec_data(EC_ADDR);
+        printf(" ");
+        printf("T: ");
+        read_data(T_ADDR);
+        printf(" ");
+        printf("DO: ");
+        read_data(DO_ADDR);
+        printf("\n");
+        vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
     }
-    
-
-
-
 }
