@@ -1,0 +1,7 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "BQ76905RGRR")(type "Legacy")(uri "C:/Users/plywa/Downloads/LIB_BQ76905RGRR/BQ76905RGRR/KiCad/BQ76905RGRR.lib")(options "")(descr ""))
+  (lib (name "BQ76905RGRR1")(type "KiCad")(uri "C:/Users/plywa/Downloads/LIB_BQ76905RGRR/BQ76905RGRR/KiCad/BQ76905RGRR.kicad_sym")(options "")(descr ""))
+  (lib (name "ESP32-DEVKITC-VE")(type "KiCad")(uri "C:/Users/plywa/Downloads/LIB_ESP32-DEVKITC-VE/ESP32-DEVKITC-VE/KiCad/ESP32-DEVKITC-VE.kicad_sym")(options "")(descr ""))
+  (lib (name "ESP32-DEVKITC-VE1")(type "Legacy")(uri "C:/Users/plywa/Downloads/LIB_ESP32-DEVKITC-VE/ESP32-DEVKITC-VE/KiCad/ESP32-DEVKITC-VE.lib")(options "")(descr ""))
+)
