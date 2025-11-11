@@ -5062,6 +5062,16 @@
 		)
 		(uuid "301df545-6f1d-4228-97e1-9e9053105a89")
 	)
+	(text "recheck the order of connection"
+		(exclude_from_sim no)
+		(at 282.448 45.974 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "76dd0335-e9cb-440d-93f1-cfab72c2439c")
+	)
 	(text "Wrong resistor ordered\n"
 		(exclude_from_sim no)
 		(at 100.838 262.89 0)
