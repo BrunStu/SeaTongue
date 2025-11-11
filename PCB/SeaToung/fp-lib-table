@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "KiCad")(type "KiCad")(uri "C:/Users/plywa/Downloads/LIB_BQ76905RGRR/BQ76905RGRR/KiCad")(options "")(descr ""))
   (lib (name "KiCad1")(type "KiCad")(uri "C:/Users/plywa/Downloads/LIB_ESP32-DEVKITC-VE/ESP32-DEVKITC-VE/KiCad")(options "")(descr ""))
+  (lib (name "Sea_Tongue_Footprint_Library")(type "KiCad")(uri "${KIPRJMOD}/Sea_Tongue_Footprint_Library.pretty")(options "")(descr ""))
 )
