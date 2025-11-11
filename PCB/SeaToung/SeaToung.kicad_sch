@@ -6610,7 +6610,7 @@
 		)
 		(uuid "5e62ea36-bf92-47b4-893c-7773bb9f972a")
 	)
-	(text "TO DO:\nWire up sensors\nCheck battery MOSFETS\nadd values for capacitors\nassign footprints to resisotrs"
+	(text "TO DO:\nWire up sensors\nCheck battery MOSFETS\nadd values for capacitors\nassign footprints to resisotrs\nAdd how the battery actually should be connected\n"
 		(exclude_from_sim no)
 		(at 12.7 -36.83 0)
 		(effects
@@ -6622,16 +6622,6 @@
 		)
 		(uuid "684387a4-51ae-41ce-af60-04b596bc88fa")
 	)
-	(text "recheck the order of connection"
-		(exclude_from_sim no)
-		(at 282.448 45.974 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "76dd0335-e9cb-440d-93f1-cfab72c2439c")
-	)
 	(text "Wrong resistor ordered\n"
 		(exclude_from_sim no)
 		(at 100.838 262.89 0)
@@ -6641,6 +6631,16 @@
 			)
 		)
 		(uuid "a5f79f4a-fb11-4bc3-9e97-9df99810f32d")
+	)
+	(text "Is LoRa right size?\n"
+		(exclude_from_sim no)
+		(at 43.18 39.116 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f91c0ff4-8d59-475d-8f49-cdd55aa10275")
 	)
 	(junction
 		(at 369.57 66.04)
@@ -6891,8 +6891,28 @@
 		(uuid "0c54e736-780e-49c2-a5d6-a90a6918da22")
 	)
 	(no_connect
+		(at 267.97 127)
+		(uuid "0c748e6d-29d6-4402-aabb-ec187a823287")
+	)
+	(no_connect
 		(at 59.69 68.58)
 		(uuid "0fefbae3-ffa9-458b-bfff-b661e111ff24")
+	)
+	(no_connect
+		(at 255.27 132.08)
+		(uuid "139c65b5-6b3e-4a9b-9a7f-a2a8ca8dbae7")
+	)
+	(no_connect
+		(at 255.27 91.44)
+		(uuid "1558c5fa-89e5-4a17-8533-b5a6152dbd9f")
+	)
+	(no_connect
+		(at 255.27 104.14)
+		(uuid "1580eb69-217d-4978-9079-7f1817c78980")
+	)
+	(no_connect
+		(at 267.97 129.54)
+		(uuid "1be5583a-3116-4b0a-ae8c-0ec962c2d97a")
 	)
 	(no_connect
 		(at 169.545 58.42)
@@ -6901,6 +6921,10 @@
 	(no_connect
 		(at 139.065 76.2)
 		(uuid "2178f7de-6eb7-472a-89b4-ef6ae28b3fae")
+	)
+	(no_connect
+		(at 255.27 111.76)
+		(uuid "2240ac42-532f-4006-ad5c-508d7144e1ca")
 	)
 	(no_connect
 		(at 167.64 220.98)
@@ -6927,6 +6951,18 @@
 		(uuid "2e6d1c34-e1fa-4dfe-9607-b67841d17306")
 	)
 	(no_connect
+		(at 255.27 99.06)
+		(uuid "335a49a2-dece-463d-95a4-3c4013f64971")
+	)
+	(no_connect
+		(at 255.27 116.84)
+		(uuid "345c16fb-f113-440f-8591-4ef7ee4ae2b9")
+	)
+	(no_connect
+		(at 267.97 83.82)
+		(uuid "389dbb93-b8ce-46d5-b0f2-71f174097689")
+	)
+	(no_connect
 		(at 193.04 226.06)
 		(uuid "38c126c6-a6a5-45b6-bc1e-8e3f51e22301")
 	)
@@ -6943,12 +6979,36 @@
 		(uuid "3df21001-3fca-4394-b842-c50354f135e0")
 	)
 	(no_connect
+		(at 267.97 116.84)
+		(uuid "41855f43-545c-4717-80b5-abc854b9c739")
+	)
+	(no_connect
+		(at 267.97 86.36)
+		(uuid "433388c2-38e8-4c18-a71d-343081e09c15")
+	)
+	(no_connect
+		(at 255.27 129.54)
+		(uuid "44f3a6b4-9b3b-4f6e-93ad-c2944cc1206e")
+	)
+	(no_connect
+		(at 267.97 119.38)
+		(uuid "4dc5cd0b-d242-4147-b89f-43d0441a3d76")
+	)
+	(no_connect
 		(at 193.04 213.36)
 		(uuid "4e1454c1-a594-4954-b672-826c1b06d7c8")
 	)
 	(no_connect
 		(at 139.065 71.12)
 		(uuid "55de4197-42bc-435b-bc60-c5ab32ad72e3")
+	)
+	(no_connect
+		(at 255.27 109.22)
+		(uuid "58863198-a413-412b-a478-573a88b10e56")
+	)
+	(no_connect
+		(at 267.97 106.68)
+		(uuid "5d7f18cb-9e2d-43aa-b712-63eb6021ffe4")
 	)
 	(no_connect
 		(at 193.04 203.2)
@@ -6959,8 +7019,44 @@
 		(uuid "63e3b98d-bf2d-4a9c-8adc-88c212fa5acf")
 	)
 	(no_connect
+		(at 251.46 68.58)
+		(uuid "67d8a979-68d1-480f-ab4e-8ad7fa463708")
+	)
+	(no_connect
+		(at 267.97 96.52)
+		(uuid "694333c8-baa7-4689-a6ac-70d102456707")
+	)
+	(no_connect
+		(at 255.27 127)
+		(uuid "69518a6c-b931-4f7e-ac52-fb717c224c5a")
+	)
+	(no_connect
+		(at 267.97 124.46)
+		(uuid "6e4dccb3-2f91-4f0a-8169-19ff1aa8f1ac")
+	)
+	(no_connect
+		(at 267.97 101.6)
+		(uuid "728ca0c3-10dc-4764-861d-a944e867a76d")
+	)
+	(no_connect
+		(at 267.97 121.92)
+		(uuid "737d046d-0abc-459f-81f3-8e8208e8718b")
+	)
+	(no_connect
+		(at 267.97 132.08)
+		(uuid "7661f58a-bfb3-408f-adb9-86196dfe639a")
+	)
+	(no_connect
 		(at 167.64 226.06)
 		(uuid "7971be99-322f-496c-8303-7fe0cb2bf8a6")
+	)
+	(no_connect
+		(at 255.27 93.98)
+		(uuid "7b30190e-063f-485a-a646-7bea60b95200")
+	)
+	(no_connect
+		(at 267.97 91.44)
+		(uuid "7ba6f9b5-ec9e-44bb-be0e-301a2a48f9e6")
 	)
 	(no_connect
 		(at 139.065 63.5)
@@ -6977,6 +7073,10 @@
 	(no_connect
 		(at 193.04 210.82)
 		(uuid "8a070956-f9b4-4d60-b259-4505f360325c")
+	)
+	(no_connect
+		(at 267.97 93.98)
+		(uuid "8a086b09-13db-46cc-ab90-20c31d8ac6df")
 	)
 	(no_connect
 		(at 139.065 83.82)
@@ -7023,8 +7123,16 @@
 		(uuid "9877f866-4ca7-475f-9c34-ba291c860125")
 	)
 	(no_connect
+		(at 255.27 124.46)
+		(uuid "9db05773-70af-4be9-9ab8-6b5782e9acb1")
+	)
+	(no_connect
 		(at 139.065 88.9)
 		(uuid "9ff3aee4-8593-4554-9f18-dd395df8e60e")
+	)
+	(no_connect
+		(at 255.27 106.68)
+		(uuid "a6330caa-10ec-4a6c-9d6c-bb2602551ee5")
 	)
 	(no_connect
 		(at 169.545 91.44)
@@ -7033,6 +7141,10 @@
 	(no_connect
 		(at 139.065 91.44)
 		(uuid "abca4d07-b830-486e-a61e-c98f2f7e962a")
+	)
+	(no_connect
+		(at 255.27 101.6)
+		(uuid "ae1bf8d6-5d02-4b14-a0e1-110d121db616")
 	)
 	(no_connect
 		(at 139.065 86.36)
@@ -7053,6 +7165,14 @@
 	(no_connect
 		(at 169.545 88.9)
 		(uuid "c02e1c73-330c-4b1b-a33c-6d166ceee3df")
+	)
+	(no_connect
+		(at 255.27 114.3)
+		(uuid "c0d2c8ab-bcb3-4984-a687-05087ad32e9c")
+	)
+	(no_connect
+		(at 267.97 114.3)
+		(uuid "c16cd1a6-248a-435c-8910-1c10c2fc77b3")
 	)
 	(no_connect
 		(at 139.065 60.96)
@@ -7081,6 +7201,10 @@
 	(no_connect
 		(at 167.64 218.44)
 		(uuid "dbc06df7-3fa1-4a32-9f36-a1ab7a5e3c79")
+	)
+	(no_connect
+		(at 267.97 104.14)
+		(uuid "dcd9e70b-cf0f-4b11-a462-84e8671760f0")
 	)
 	(no_connect
 		(at 169.545 83.82)
@@ -7115,12 +7239,36 @@
 		(uuid "e9bc089a-5fb2-4134-823c-f2676494a157")
 	)
 	(no_connect
+		(at 267.97 109.22)
+		(uuid "ed68b23c-f6ef-478b-bc26-c7793a3d450d")
+	)
+	(no_connect
 		(at 193.04 223.52)
 		(uuid "eebf71a9-e662-48c7-b219-05425259cc27")
 	)
 	(no_connect
+		(at 267.97 111.76)
+		(uuid "f26dad43-4278-4b80-b5bd-267866719c02")
+	)
+	(no_connect
+		(at 255.27 121.92)
+		(uuid "f297ff51-eff8-4304-b797-be53801f63e3")
+	)
+	(no_connect
+		(at 255.27 96.52)
+		(uuid "f4a7a625-f38e-4815-af8c-c7912f6467cd")
+	)
+	(no_connect
 		(at 327.66 63.5)
 		(uuid "f5611cf6-239a-4536-819b-1c199346ccf1")
+	)
+	(no_connect
+		(at 255.27 119.38)
+		(uuid "f637c471-e289-413b-b03a-b71f69077df2")
+	)
+	(no_connect
+		(at 267.97 99.06)
+		(uuid "f6a8891c-6eac-4c0f-8351-a2ff5598a9ca")
 	)
 	(no_connect
 		(at 327.66 68.58)
@@ -24137,7 +24285,25 @@
 			"mNPSSgDp2/YSCmS1FtToUClP8bk6mDdFhNqag5spE+89zCEUJ6TS6pSm0rYkWUgQsVkrdVumKyFV"
 			"LYSUZXK3rW5TnptWYYmv4jJd3A2RkmRmhnE2CouI1FanaTbTnKZlXpi4ag1NxnW5rmXNKV/nJ3NN"
 			"khDxtt2XaamtPi1P8a3fyhYCjdYqIh4/tm6xavAAwI961KMe9ahHPeqnWf8DhODyZZkZbXAAAAAA"
-			"SUVORK5CYII="
+			"SUVORK5CYIIALwBNADkAZABQAG0ATgBEAHEANgBtAE0ARAAzAEMANABXAEQAagA1ADQAMAB0AHkA"
+			"RQB3AE8AVwBjAFEAbgBVAE0AUQB5AEQAWgBOAHQARQBhAEIAdgB1AGMASgBUADcAbABNAFgAeABr"
+			"AHgAcQB4AG0ATwB3AEcARQBZAGQAcgBRAFcALwBLAEIAQQB5AGcATgAyAHgAaABxAHAAUwBEAGoA"
+			"QgBDAFMAdQBGAHgARABLAFQAKwBoAE0AQwBBAGQAQQBhAFIARwBKAEUAawBDAFMAawB3AEMAQQBN"
+			"AFAAQwArAHcATABCAEUATgBXAEoAZgA5AE8ATQA1AEEARwBQAG8AcwBDAE0AQwBCAFIAMQBhAGIA"
+			"MQBIAEoAWABTADEAdgBnACsAYwBoAHcAcQBtAG8AZQBKAHgAUABnAEcAQQBEAFEAVwBrAE0AWQBl"
+			"AEYANQBnAG4AUQAwAHcAcwBOAFoARwBTAFIATQBSAFMASQBqAEEAQwA1AFQAeQB0AEUAbQBaAG4A"
+			"UgBCAFMAUwBkAFcASQBHADAAbwBxAFQALwBuAEcARwBrAGwAQwBDAFAAbABDADUAaAB5ACsAaQBC"
+			"AGYAeABXADgAVABvADYATwBoAEYARgAxADIAMABkAHUAMwBhAGoASQBWADcAKwBlAFcAWABmAC8A"
+			"LwA3ADMAOAArAFMAZwBUAE0AOAA4AHMAZwBqAGIAMwA3AHoAbQA3AE0AbwA3AHMAcQBWAEsAMAAr"
+			"AEsAQQBHAC8AYwB1AFAARQA0AG0ANwBkAFcAcQB4ADAANQBjAGcAUQBSADUAZgBQAEoASwBGADEA"
+			"MgAyAFcAVQByAFYANgA1ADgAOQBOAEYASABrAHkAVABaAHMAbQBYAEwAUQB3ADgAOQBOAEcAdgBX"
+			"AHIATwBOADcAdAAyADMAYgA5AHMAZAAvAC8ATQBmAFoANQB3ADAAYgBOAHMAeQBiAE4AMgA5ADQA"
+			"ZQBQAGgAVQB4ADIAeQB0ADcAZQB2AHIAMgA3AFoAdAAyAHcAOQAvACsATQBOAHMAeQB5AGMALwAr"
+			"AFUAawBBAHkARABTAGYALwBqAE4AWAA0AFQAZABEAEYAcQAwADkALwAvAHoAegBEAHgAdwA0ADQA"
+			"SgB5AGIATgBXAHYAVwBxAFMAbwBZAFoAWABIAFgAbABwAGEAVwA1AHoAbwBJAE0AbwBFAHgASwBl"
+			"AFcAbQBUAFoAdQBTAEoAUABuAEYANABkADgATQBRAFEANABtAHgAdQBDAFIAUgA1AEwAMQBhADUA"
+			"TABQAGYATwBiAHQAdABRAG4AYwB0ADMAZABzADkAdAB3AHUAOQAyAHcAYgBPAEIAcwAwAGwAOAB1"
+			"AGQAeQBGAA=="
 		)
 	)
 	(global_label "VC1"
@@ -24690,6 +24856,28 @@
 			)
 		)
 	)
+	(global_label "SCL_L"
+		(shape input)
+		(at 255.27 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8539a9a6-5396-4b5f-a57a-0d5610b005fa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 246.7815 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "MOSI"
 		(shape input)
 		(at 169.545 50.8 0)
@@ -24888,6 +25076,28 @@
 			)
 		)
 	)
+	(global_label "SCL_L"
+		(shape input)
+		(at 251.46 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ac73cf90-13e3-4054-8bcc-0f5311c1adea")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.9715 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "Cel 1 +"
 		(shape input)
 		(at 49.53 213.36 180)
@@ -24989,6 +25199,50 @@
 		(uuid "be911479-2bd2-4fdd-81f1-4f31e73ff8e1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 316.3293 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SDA_L"
+		(shape input)
+		(at 255.27 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c57b39f9-4b7d-4958-ad4e-079df8349cb1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 246.721 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SDA_L"
+		(shape input)
+		(at 251.46 73.66 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d13776f6-3688-45a9-93da-cff780136bbf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.911 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26504,6 +26758,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 251.46 66.04 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "22b64e84-7ee3-45b1-9c77-cd8f66d18bea")
+		(property "Reference" "#PWR043"
+			(at 255.27 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 247.65 66.0399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 251.46 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "26c840b5-155e-4e45-bf00-8e55422d0fbb")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR043")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 134.62 208.28 0)
 		(unit 1)
@@ -26646,6 +26967,73 @@
 			(project ""
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 255.27 83.82 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2ecc5b4e-af3b-4fec-a9a5-3156cd44eab0")
+		(property "Reference" "#PWR046"
+			(at 259.08 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 251.46 83.8199 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 255.27 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 255.27 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e84f6ff8-0178-4686-9135-c7af8ea8c3e5")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -27023,7 +27411,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 283.21 57.15 270)
+		(at 283.21 59.69 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -27032,7 +27420,7 @@
 		(fields_autoplaced yes)
 		(uuid "4d195a6f-cdb4-40c7-b046-53b6c0353460")
 		(property "Reference" "#PWR010"
-			(at 279.4 57.15 0)
+			(at 279.4 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27041,7 +27429,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 287.02 57.1499 90)
+			(at 287.02 59.6899 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27050,7 +27438,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 283.21 57.15 0)
+			(at 283.21 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27059,7 +27447,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 283.21 57.15 0)
+			(at 283.21 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27068,7 +27456,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 283.21 57.15 0)
+			(at 283.21 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -27149,6 +27537,73 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 267.97 88.9 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "533898f7-236d-4de5-afda-ea705f2ab241")
+		(property "Reference" "#PWR045"
+			(at 274.32 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 88.8999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 267.97 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 267.97 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7430435b-5c12-40c6-a175-282d6579fbcf")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -28119,7 +28574,7 @@
 	)
 	(symbol
 		(lib_id "Sea_Tongue_Symbol_Library:Carrier_Board")
-		(at 258.445 71.755 0)
+		(at 256.54 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -28128,7 +28583,7 @@
 		(fields_autoplaced yes)
 		(uuid "79a585c3-7908-40fd-ab96-5b93d086333e")
 		(property "Reference" "U?"
-			(at 271.78 70.4849 0)
+			(at 269.875 69.8499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28137,7 +28592,7 @@
 			)
 		)
 		(property "Value" "~"
-			(at 271.78 73.0249 0)
+			(at 269.875 72.3899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28147,7 +28602,7 @@
 			)
 		)
 		(property "Footprint" "Sea_Tongue_Footprint_Library:Carrier_Board"
-			(at 258.445 71.755 0)
+			(at 256.54 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28156,7 +28611,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 258.445 71.755 0)
+			(at 256.54 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28165,7 +28620,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 258.445 71.755 0)
+			(at 256.54 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28262,6 +28717,73 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 71.12 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7b0b391b-5b13-4378-a5b0-0cddfa91735a")
+		(property "Reference" "#PWR044"
+			(at 245.11 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 247.65 71.1199 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c8763a9f-0b1c-40de-92da-0fb304066952")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -28906,7 +29428,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 283.21 59.69 90)
+		(at 283.21 57.15 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -28915,7 +29437,7 @@
 		(fields_autoplaced yes)
 		(uuid "9508446d-f915-4216-be8a-ff7354c1ab75")
 		(property "Reference" "#PWR011"
-			(at 289.56 59.69 0)
+			(at 289.56 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28924,7 +29446,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 287.02 59.6899 90)
+			(at 287.02 57.1499 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28933,7 +29455,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 283.21 59.69 0)
+			(at 283.21 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28942,7 +29464,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 283.21 59.69 0)
+			(at 283.21 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28951,7 +29473,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 283.21 59.69 0)
+			(at 283.21 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
