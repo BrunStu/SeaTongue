@@ -5062,6 +5062,16 @@
 		)
 		(uuid "301df545-6f1d-4228-97e1-9e9053105a89")
 	)
+	(text "Wrong resistor ordered\n"
+		(exclude_from_sim no)
+		(at 100.838 262.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "a5f79f4a-fb11-4bc3-9e97-9df99810f32d")
+	)
 	(junction
 		(at 369.57 66.04)
 		(diameter 0)
@@ -5303,12 +5313,20 @@
 		(uuid "eca15e80-0f69-4971-a822-1ea8051e2367")
 	)
 	(no_connect
+		(at 209.55 63.5)
+		(uuid "08a6e783-0bdb-45fe-a346-b0ef4a3ea84b")
+	)
+	(no_connect
 		(at 167.64 205.74)
 		(uuid "0c54e736-780e-49c2-a5d6-a90a6918da22")
 	)
 	(no_connect
 		(at 59.69 68.58)
 		(uuid "0fefbae3-ffa9-458b-bfff-b661e111ff24")
+	)
+	(no_connect
+		(at 209.55 66.04)
+		(uuid "1ff500f5-7ca9-43e9-a610-eab52dd217db")
 	)
 	(no_connect
 		(at 179.07 83.82)
@@ -5341,6 +5359,10 @@
 	(no_connect
 		(at 193.04 226.06)
 		(uuid "38c126c6-a6a5-45b6-bc1e-8e3f51e22301")
+	)
+	(no_connect
+		(at 209.55 88.9)
+		(uuid "3b0a4a7e-0b35-4988-bcbf-532fcae41594")
 	)
 	(no_connect
 		(at 167.64 208.28)
@@ -6276,16 +6298,6 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 55.88) (xy 72.39 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7fc41de9-fb0d-487d-9e14-1438ae24884a")
-	)
-	(wire
-		(pts
 			(xy 143.51 166.37) (xy 143.51 172.72)
 		)
 		(stroke
@@ -6876,7 +6888,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 55.88) (xy 59.69 55.88)
+			(xy 63.5 55.88) (xy 59.69 55.88)
 		)
 		(stroke
 			(width 0)
@@ -8221,7 +8233,7 @@
 				)
 			)
 		)
-		(property "Value" "100m"
+		(property "Value" "5m"
 			(at 96.52 260.35 90)
 			(effects
 				(font
@@ -8295,7 +8307,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 144.78 243.8399 0)
 			(effects
 				(font
@@ -11123,7 +11135,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 132.08 243.8399 0)
 			(effects
 				(font
@@ -11882,73 +11894,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 317.5 208.28 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "995a1603-638d-4f46-a462-ecd79ffe5546")
-		(property "Reference" "#PWR030"
-			(at 313.69 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 321.31 208.2799 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 317.5 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 317.5 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 317.5 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "abcc06fe-0284-4d82-8cd8-9a7ddf4f96f6")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 46.99 78.74 0)
 		(unit 1)
@@ -12155,6 +12100,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 317.5 208.28 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "afab5444-0592-41d0-a567-b24364894d77")
+		(property "Reference" "#PWR030"
+			(at 313.69 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 321.31 208.2799 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 317.5 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 317.5 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "17cdb570-7e0c-499a-aaf9-476ad4ae432b")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 387.35 152.4 270)
 		(unit 1)
@@ -12223,7 +12235,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 72.39 52.07 0)
+		(at 68.58 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12232,7 +12244,7 @@
 		(fields_autoplaced yes)
 		(uuid "b3f7272c-0caf-44ed-bc8c-087b752385e4")
 		(property "Reference" "J1"
-			(at 76.2 51.0931 0)
+			(at 72.39 54.9031 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12241,7 +12253,7 @@
 			)
 		)
 		(property "Value" "Conn_Coaxial"
-			(at 76.2 53.6331 0)
+			(at 72.39 57.4431 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12250,7 +12262,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 52.07 0)
+			(at 68.58 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12259,7 +12271,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 52.07 0)
+			(at 68.58 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12268,7 +12280,7 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
-			(at 72.39 52.07 0)
+			(at 68.58 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12283,7 +12295,7 @@
 			(uuid "c08d5b4a-2ac0-41c1-b279-69e5f9ddc3ef")
 		)
 		(instances
-			(project ""
+			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "J1")
 					(unit 1)
@@ -14659,6 +14671,72 @@
 			(project ""
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 68.58 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f32e7864-4fbf-47a0-bb1e-706d4d319b29")
+		(property "Reference" "#PWR042"
+			(at 68.58 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 68.58 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 68.58 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 68.58 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "31c09d4b-df73-4454-b648-16137ef2d435")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
