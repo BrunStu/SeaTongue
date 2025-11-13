@@ -1,4 +1,4 @@
-25212482711888073
+25217771476802240
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -65477,20 +65477,6 @@ solder jumper open
 0
 3
 3
-KiCad
-QFN50P350X350X100-21N-D
-RGR0020A
-Integrated Circuit
-0
-21
-21
-KiCad1
-ESP32DEVKITCVE
-ESP32-DEVKITC-VE-6
-Integrated Circuit
-0
-38
-38
 LED_SMD
 LED-APA102-2020
 http://www.led-color.com/upload/201604/APA102-2020%20SMD%20LED.pdf
@@ -92392,6 +92378,41 @@ rotary encoder illuminated switch vertical
 0
 9
 8
+Sea_Tongue_Footprint_Library
+1049
+1049
+Undefined or Miscellaneous
+0
+9
+9
+Sea_Tongue_Footprint_Library
+Carrier_Board
+
+
+0
+5
+5
+Sea_Tongue_Footprint_Library
+ESP32DEVKITCVE
+ESP32-DEVKITC-VE-6
+Integrated Circuit
+0
+38
+38
+Sea_Tongue_Footprint_Library
+Pi_Sensor_Shield
+
+
+0
+40
+40
+Sea_Tongue_Footprint_Library
+QFN50P350X350X100-21N-D
+RGR0020A
+Integrated Circuit
+0
+21
+21
 Sensor
 ASAIR_AM2302_P2.54mm_Lead2.75mm_TabDown
 Temperature and humidity module, http://akizukidenshi.com/download/ds/aosong/AM2302.pdf

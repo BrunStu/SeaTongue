@@ -3622,6 +3622,304 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Sea_Tongue_Symbol_Library:1049"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 16.51 7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Value" "1049"
+				(at 16.51 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "1049"
+				(at 16.51 -94.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.keyelco.com/product.cfm/product_id/921"
+				(at 16.51 -194.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Description" "KEYSTONE - 1049 - BATTERY HOLDER, 18650, THROUGH HOLE"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Height" "14"
+				(at 16.51 -394.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer_Name" "Keystone Electronics"
+				(at 16.51 -494.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer_Part_Number" "1049"
+				(at 16.51 -594.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Mouser Part Number" "534-1049"
+				(at 16.51 -694.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Keystone-Electronics/1049?qs=%2F7TOpeL5Mz78b0pqEFIl5w%3D%3D"
+				(at 16.51 -794.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Arrow Part Number" ""
+				(at 16.51 -894.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Arrow Price/Stock" ""
+				(at 16.51 -994.92 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(symbol "1049_1_1"
+				(rectangle
+					(start 5.08 2.54)
+					(end 15.24 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 0)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 0)
+					(length 5.08)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 0)
+					(length 5.08)
+					(name "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 0)
+					(length 5.08)
+					(name "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 0 180)
+					(length 5.08)
+					(name "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 -2.54 180)
+					(length 5.08)
+					(name "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 -5.08 180)
+					(length 5.08)
+					(name "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 -7.62 180)
+					(length 5.08)
+					(name "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Sea_Tongue_Symbol_Library:Carrier_Board"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -23674,7 +23972,25 @@
 			"cwBUAC8ATABHAFEAUgAxAE8AdQB1AHUAMgA3AGQAdQBuAFgAWgBsAG8AcwB2AHYAbgBqAGQAdQBu"
 			"AFgAVABwADAAOQBIAHgASwBOAEgAagB4ADQAUABHAHgATABSAE4AZABkAGMAawB5AFQASgBpAFMA"
 			"TABQAG8ANgBPAGoAQQBEAEEANABPAEgAaQA4AHoAUwA4AFkANgA0AHQAZgAvAE8ASQBaAFoANQB3"
-			"AEIAQQBPAA=="
+			"AEIAQQBPAFAAagA0ADYAZQBkAGQAdAByAEYARgAxACsAOABhAHQAVwBxAEoARQBrAGUAZgBQAEQA"
+			"QgBtADIANgA2AEsAVwB1AFQAeQArAFgAKwArAFoALwAvAE8AVQAxAFQAWQA4AHkAcABMAE0ARABN"
+			"AEMASAAvAC8AKwA5ACsAZgAvAFgAdgBGAEYAVgBlAHMAVwBMAEYAaQBaAEcAVABrAHYAOABYADYA"
+			"QgBRAEIARQByAEYAUQBxAHMAMgBiAE4AdQB2AFQAUwBTADcALwA4ADUAUwA5AG4AUgBQAEYAZgBx"
+			"AHoAQgBTAFoAdgAxAHEAcgBWAC8ALwArAHQAZABQAG0AVABMAGwAVgB3AG4ALwBBAGcAQQA3AEsA"
+			"TABiAEEAZwBUADMAWQAxAFYAMgBlAE8ANgBQAGoAcQAxACsALwArAG0AMQB2AC8AYwBkAHQAOQB4"
+			"ADYAWQB2ADcARABIADkAKwBWAHoAVQAxAFcAUABIAHkAMABBAEgARABvADQAcgBvADMANQAxAEgA"
+			"VgBYAFgASABqAHUAbQBVADAAOQB0AHUAMQBuAG8ARAB3AFEANABvAFUAegBnAEIATwBZAGEAQwAz"
+			"AE0AdQB2AFgAMgBUADIAMAA2ADgAOQAwAEEATQBEAHgAVQAyAFgAVABtAFYAUwA5ADUAeQBlAHEA"
+			"cABVADEAcwBZADQATwBEAEIAcwBRAGYAdQBuADEAUgB2AGIAbQAwAFAAMwAvAHYASAByAHcATQBZ"
+			"AE8AdABFAHUAUABYAEoAawBEAEcAQgBQAEQAQQBjAG4AVAArAHEAVQBSAGwARwB0ADQARQArADUA"
+			"NgBZAGMAZgB2AFcAVAByAE4AUQBCAHcANQArADEAUAB6AEoALwAzADgAbwBzAHUAUABHAGYAVgA2"
+			"AGwAbgBOAEsATABuADkAdABzAGQAdgArAGMAbAA5AFcAYgB2AHUAMwB0AEoAZgBmAHUAaQBkAEQA"
+			"RQBQAFAARABTAEkAZgA3ADIAcgB6AFcAYwB1AHoAVAB6AC8ANgB3AGIAYQBYAGIAYgBuADAAMABv"
+			"AHQAZgBOAGwARwB0AGYAZQBFAEwAMwA5AEgAYQBBAE0ARABhAGQAZgBOAEQAbgBHAEYAaAAvAEQA"
+			"ZQA4AE0AcgA4AFcAcQBwAFcANABwADcAZQAwAGEAZABOAEcAZwBBAFkAQQBBADIAaQBHAFIAZwB3"
+			"AE4AQQBlAFIAQgAyADYASwBsAFAAVAAvADQATABuAC8ANwBYAHgAKwArADkASgBMAFYAQQBiAFIA"
+			"RwBKADYAUQBCAE0AMwBBAEkASQBVAEEAZQBvAEEANQBnAGoAcAA4ADAASQBnAEEAMABBADkASAAy"
+			"AC8AagAvAA=="
 		)
 	)
 	(global_label "VC1"
@@ -28977,6 +29293,167 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Sea_Tongue_Symbol_Library:1049")
+		(at 82.55 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b019875b-eef9-498a-9172-23575c442e2d")
+		(property "Reference" "U7"
+			(at 92.71 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1049"
+			(at 92.71 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "1049"
+			(at 99.06 202.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.keyelco.com/product.cfm/product_id/921"
+			(at 99.06 302.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Description" "KEYSTONE - 1049 - BATTERY HOLDER, 18650, THROUGH HOLE"
+			(at 82.55 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" "14"
+			(at 99.06 502.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" "Keystone Electronics"
+			(at 99.06 602.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "1049"
+			(at 99.06 702.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" "534-1049"
+			(at 99.06 802.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Keystone-Electronics/1049?qs=%2F7TOpeL5Mz78b0pqEFIl5w%3D%3D"
+			(at 99.06 902.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Arrow Part Number" ""
+			(at 99.06 1002.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Arrow Price/Stock" ""
+			(at 99.06 1102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "9aba008e-180e-45c8-89c0-8ac1401a3ee7")
+		)
+		(pin "5"
+			(uuid "9e9de08c-7bc1-40a0-9861-d0c89d60760e")
+		)
+		(pin "7"
+			(uuid "617f2cda-afca-4410-b4c8-df413ef9224c")
+		)
+		(pin "8"
+			(uuid "b819ff46-bbf7-418b-86a1-d682e3e966ce")
+		)
+		(pin "1"
+			(uuid "43a51e6d-821d-46dc-b51d-a21a6889fff5")
+		)
+		(pin "4"
+			(uuid "3d944b0e-fe3d-405f-ae00-794390eb41db")
+		)
+		(pin "6"
+			(uuid "2045ffc4-fd81-45d4-b2b8-162c933d3f31")
+		)
+		(pin "2"
+			(uuid "22305f26-6070-4aef-bd60-cae94dbe683b")
+		)
+		(pin "9"
+			(uuid "8f47f882-2ed5-4152-8e39-195f05910ada")
+		)
+		(instances
+			(project ""
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "U7")
 					(unit 1)
 				)
 			)

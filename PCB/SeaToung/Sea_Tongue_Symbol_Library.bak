@@ -22,7 +22,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Sea_Tongue_Footprint_Library:Carrier_Board"
 			(at 0 0 0)
 			(effects
 				(font
