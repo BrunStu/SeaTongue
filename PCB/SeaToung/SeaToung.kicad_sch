@@ -1891,190 +1891,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Shunt"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "R"
-				(at -4.445 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R_Shunt"
-				(at -2.54 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Shunt resistor"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "R res shunt resistor"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "R_*Shunt*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "R_Shunt_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -2.54) (xy 1.27 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_Shunt_1_1"
-				(pin passive line
-					(at 0 5.08 270)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 90)
-					(length 2.54)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 2.54 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 -2.54 180)
-					(length 2.54)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "ESP32-DEVKITC-VE:ESP32-DEVKITC-VE"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6424,6 +6240,12 @@
 		(uuid "73f317d2-eba3-41b7-b78c-ad16d210f226")
 	)
 	(junction
+		(at 146.05 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "75994324-92f9-44a5-9f6c-799198887264")
+	)
+	(junction
 		(at 186.69 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6440,6 +6262,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "87613597-942d-4877-b634-e6babb5d0515")
+	)
+	(junction
+		(at 160.02 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9082469b-178c-49cf-9601-9a06f78d53d2")
 	)
 	(junction
 		(at 160.02 191.77)
@@ -6973,16 +6801,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 252.73) (xy 146.05 251.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10ef1b14-7906-475f-80a4-1f9ad7a524ed")
-	)
-	(wire
-		(pts
 			(xy 146.05 243.84) (xy 148.59 243.84)
 		)
 		(stroke
@@ -7303,7 +7121,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 256.54) (xy 148.59 256.54)
+			(xy 137.16 256.54) (xy 146.05 256.54)
 		)
 		(stroke
 			(width 0)
@@ -7483,13 +7301,13 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 252.73) (xy 160.02 252.73)
+			(xy 157.48 256.54) (xy 160.02 256.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "50cce1e7-a49b-4ffc-b655-ac074ba92633")
+		(uuid "521086d9-901c-4574-a0dc-a3b8de907e0c")
 	)
 	(wire
 		(pts
@@ -7743,6 +7561,16 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 256.54) (xy 149.86 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "871b2a88-305b-4e46-bcee-04d46ef972e9")
+	)
+	(wire
+		(pts
 			(xy 317.5 208.28) (xy 307.34 208.28)
 		)
 		(stroke
@@ -7813,6 +7641,16 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 251.46) (xy 146.05 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a6d026a-a8c4-4d71-960c-f70a4e9a5756")
+	)
+	(wire
+		(pts
 			(xy 208.28 203.2) (xy 200.66 203.2)
 		)
 		(stroke
@@ -7873,7 +7711,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 252.73) (xy 160.02 251.46)
+			(xy 160.02 251.46) (xy 160.02 256.54)
 		)
 		(stroke
 			(width 0)
@@ -8043,26 +7881,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 252.73) (xy 146.05 252.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca65535f-1226-4311-a2e5-fa2b2e89e419")
-	)
-	(wire
-		(pts
-			(xy 158.75 256.54) (xy 176.53 256.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cced3ee4-cb20-4a25-bce5-e6d2bc89975a")
-	)
-	(wire
-		(pts
 			(xy 356.87 63.5) (xy 354.33 63.5)
 		)
 		(stroke
@@ -8070,6 +7888,16 @@
 			(type default)
 		)
 		(uuid "d2858bf7-4f80-4631-8b65-c368622c3d16")
+	)
+	(wire
+		(pts
+			(xy 160.02 256.54) (xy 176.53 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3c50bf2-f72f-4d99-97da-38f473400cfc")
 	)
 	(wire
 		(pts
@@ -25566,107 +25394,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Shunt")
-		(at 153.67 256.54 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0767d5e7-4ef1-4cf0-9347-68d642aada7b")
-		(property "Reference" "R10"
-			(at 153.67 260.35 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "5m"
-			(at 153.67 262.89 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 153.67 258.318 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 153.67 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Shunt resistor"
-			(at 153.67 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 153.67 256.54 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 153.67 256.54 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 153.67 256.54 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "663c7b80-3719-4c17-b507-ff1c169ad141")
-		)
-		(pin "1"
-			(uuid "2d7c7312-58a2-4225-a941-559e97f7aa0e")
-		)
-		(pin "4"
-			(uuid "0e53a6bf-02cc-4bf1-b899-fd44f7952812")
-		)
-		(pin "3"
-			(uuid "37690293-7e71-4623-9823-28640f7a49cd")
-		)
-		(instances
-			(project ""
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "R10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 199.39 245.11 0)
 		(unit 1)
@@ -28731,6 +28458,103 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 153.67 256.54 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "78e99f1c-4f52-465f-a3eb-a67bd364d67a")
+		(property "Reference" "R?"
+			(at 152.3999 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5m"
+			(at 154.9399 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 153.67 254.762 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 153.67 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 153.67 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 153.67 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 153.67 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 153.67 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "47ed9f37-3ae7-4c8e-a4b6-df9c137991e3")
+		)
+		(pin "2"
+			(uuid "4b6b2750-bf23-442d-97f5-ac606e37de15")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "R?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Sea_Tongue_Symbol_Library:Carrier_Board")
 		(at 256.54 71.12 0)
 		(unit 1)
@@ -29481,7 +29305,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCad:QFN50P350X350X100-21N-D"
+		(property "Footprint" "Sea_Tongue_Footprint_Library:QFN50P350X350X100-21N-D"
 			(at 173.99 294.31 0)
 			(effects
 				(font
@@ -31907,7 +31731,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCad1:ESP32DEVKITCVE"
+		(property "Footprint" "Sea_Tongue_Footprint_Library:ESP32DEVKITCVE"
 			(at 165.735 143.18 0)
 			(effects
 				(font
