@@ -132,7 +132,6 @@ void app_main(void)
         // Send via LoRa
         lora_send_packet((uint8_t*)message, strlen(message));
         printf("LoRa Sent -> %s\n", message);
-        lora_reset
         vTaskDelay(pdMS_TO_TICKS(2000));
        
         printf("pH: ");
