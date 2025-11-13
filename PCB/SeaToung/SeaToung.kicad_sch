@@ -3086,182 +3086,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Switching:LM2596S-3.3"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at -10.16 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "LM2596S-3.3"
-				(at 0 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:TO-263-5_TabPin3"
-				(at 1.27 -6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2596.pdf"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "3.3V 3A Step-Down Voltage Regulator, TO-263"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "Step-Down Voltage Regulator 3.3V 3A"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "TO?263*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "LM2596S-3.3_0_1"
-				(rectangle
-					(start -10.16 5.08)
-					(end 10.16 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "LM2596S-3.3_1_1"
-				(pin power_in line
-					(at -12.7 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -2.54 0)
-					(length 2.54)
-					(name "~{ON}/OFF"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "FB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Regulator_Switching:LM2596S-5"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6162,12 +5986,6 @@
 		(uuid "26f3076d-4de7-4e2a-a37e-4dee21563db8")
 	)
 	(junction
-		(at 304.8 208.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2adec1f1-495a-407b-8074-854c7dbd9194")
-	)
-	(junction
 		(at 147.32 217.17)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6214,12 +6032,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4a8ca264-e648-4503-90a2-dfbf9b258832")
-	)
-	(junction
-		(at 252.73 203.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4d44f987-ee8a-45a6-a3dc-19571af5314d")
 	)
 	(junction
 		(at 116.84 232.41)
@@ -6294,12 +6106,6 @@
 		(uuid "b6e83199-6a04-4ab5-9789-1ab6af1f22e0")
 	)
 	(junction
-		(at 307.34 208.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "be5dbeef-62fa-4f17-b646-d1d1962c377c")
-	)
-	(junction
 		(at 146.05 238.76)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6322,12 +6128,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c92dbbb8-69fb-4d90-b64b-698d2c1271e6")
-	)
-	(junction
-		(at 290.83 208.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cdd7a1b6-aaaf-4278-b67c-c9a30ae2ff36")
 	)
 	(junction
 		(at 337.82 49.53)
@@ -6612,10 +6412,6 @@
 		(uuid "b0e1fbe3-bd86-430c-b8ba-4e528d48071a")
 	)
 	(no_connect
-		(at 139.065 48.26)
-		(uuid "b3b56f34-dec3-402f-b0b1-eac35b090ee7")
-	)
-	(no_connect
 		(at 139.065 73.66)
 		(uuid "b4b652cd-4683-4bd5-b6d6-c03a7424f17a")
 	)
@@ -6741,16 +6537,6 @@
 	)
 	(wire
 		(pts
-			(xy 304.8 200.66) (xy 304.8 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09cb48f4-4899-4992-82eb-6e9e9d9e31f5")
-	)
-	(wire
-		(pts
 			(xy 165.1 162.56) (xy 165.1 165.1)
 		)
 		(stroke
@@ -6841,16 +6627,6 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 208.28) (xy 264.16 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19b347b5-4aaf-482e-ad49-32c0acf63a3f")
-	)
-	(wire
-		(pts
 			(xy 347.98 74.93) (xy 337.82 74.93)
 		)
 		(stroke
@@ -6881,16 +6657,6 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 215.9) (xy 307.34 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2088447d-e0b3-4364-8420-4168461f758e")
-	)
-	(wire
-		(pts
 			(xy 144.78 217.17) (xy 147.32 217.17)
 		)
 		(stroke
@@ -6911,16 +6677,6 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 208.28) (xy 290.83 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "229772ab-25c6-4f76-a0ca-18bd5ff1f35b")
-	)
-	(wire
-		(pts
 			(xy 156.21 238.76) (xy 160.02 238.76)
 		)
 		(stroke
@@ -6938,6 +6694,16 @@
 			(type default)
 		)
 		(uuid "23156d9a-8f95-4e13-89fb-1c928f98ddaa")
+	)
+	(wire
+		(pts
+			(xy 132.08 48.26) (xy 139.065 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24239191-c97e-4e6b-b88d-a1139b641efc")
 	)
 	(wire
 		(pts
@@ -7101,16 +6867,6 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 200.66) (xy 289.56 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40358b6c-57d9-4aa5-a795-f1785f891644")
-	)
-	(wire
-		(pts
 			(xy 369.57 66.04) (xy 374.65 66.04)
 		)
 		(stroke
@@ -7188,6 +6944,16 @@
 			(type default)
 		)
 		(uuid "4702cfbc-cc84-423b-af27-e8754d3cd635")
+	)
+	(wire
+		(pts
+			(xy 132.08 46.355) (xy 132.08 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47dede47-2654-4bb9-8b18-0ece888ddb5c")
 	)
 	(wire
 		(pts
@@ -7328,16 +7094,6 @@
 			(type default)
 		)
 		(uuid "56d530d6-d858-452a-a1b6-925899c6b060")
-	)
-	(wire
-		(pts
-			(xy 304.8 208.28) (xy 307.34 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57b71bf7-6587-4021-8dc3-d528e7ef9e34")
 	)
 	(wire
 		(pts
@@ -7571,16 +7327,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 208.28) (xy 307.34 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "899ba6bb-b85d-49db-8027-17fd817d6aff")
-	)
-	(wire
-		(pts
 			(xy 116.84 232.41) (xy 127 232.41)
 		)
 		(stroke
@@ -7628,16 +7374,6 @@
 			(type default)
 		)
 		(uuid "90739e89-0ced-4132-ae7d-e07ab3a928dc")
-	)
-	(wire
-		(pts
-			(xy 290.83 208.28) (xy 294.64 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9168a4d1-c502-4e27-bda5-4114bc978872")
 	)
 	(wire
 		(pts
@@ -7841,16 +7577,6 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 208.28) (xy 304.8 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2baa41b-cf96-494e-a82f-e28143b4a021")
-	)
-	(wire
-		(pts
 			(xy 337.82 74.93) (xy 337.82 73.66)
 		)
 		(stroke
@@ -7898,16 +7624,6 @@
 			(type default)
 		)
 		(uuid "d3c50bf2-f72f-4d99-97da-38f473400cfc")
-	)
-	(wire
-		(pts
-			(xy 252.73 203.2) (xy 252.73 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5aaa244-9a13-45fa-bc4f-71f01d02f1ac")
 	)
 	(wire
 		(pts
@@ -7961,16 +7677,6 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 215.9) (xy 290.83 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5f0ad78-5255-42d6-8658-38fa2d8f4507")
-	)
-	(wire
-		(pts
 			(xy 363.22 116.84) (xy 363.22 113.03)
 		)
 		(stroke
@@ -8001,16 +7707,6 @@
 	)
 	(wire
 		(pts
-			(xy 251.46 203.2) (xy 252.73 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7321065-3dd4-44fe-a789-f81e771d122b")
-	)
-	(wire
-		(pts
 			(xy 123.19 226.06) (xy 123.19 223.52)
 		)
 		(stroke
@@ -8018,26 +7714,6 @@
 			(type default)
 		)
 		(uuid "e77b260d-c9f2-471f-83b4-df409db98d5e")
-	)
-	(wire
-		(pts
-			(xy 289.56 200.66) (xy 304.8 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb3b5853-dee1-4876-8aa6-44181026be03")
-	)
-	(wire
-		(pts
-			(xy 264.16 203.2) (xy 252.73 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebf536fe-7ea2-4594-a327-0619e3b9c7fd")
 	)
 	(wire
 		(pts
@@ -8128,16 +7804,6 @@
 			(type default)
 		)
 		(uuid "fb42c3f8-8d4a-479e-8fac-a41fd4dad0c2")
-	)
-	(wire
-		(pts
-			(xy 276.86 218.44) (xy 276.86 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc894c97-7953-4456-8e14-c86784b6d94c")
 	)
 	(wire
 		(pts
@@ -25033,28 +24699,6 @@
 			)
 		)
 	)
-	(global_label "Bat +"
-		(shape input)
-		(at 251.46 203.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f1ce2ea2-0f55-4af1-9b64-3d31b29fdb60")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 242.7901 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "Cel 1 -"
 		(shape input)
 		(at 99.06 232.41 180)
@@ -25228,72 +24872,6 @@
 				)
 				(justify left)
 				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 264.16 220.98 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "04f87d2f-1cd8-41b7-a93e-489817d6ed58")
-		(property "Reference" "#PWR026"
-			(at 264.16 227.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 264.16 226.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 264.16 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "32d0cf08-c5fb-45f4-8e70-50fb74bcef3c")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR026")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -26824,112 +26402,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Switching:LM2596S-3.3")
-		(at 276.86 205.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2ba0a41f-34d7-49fe-be56-4dc492694ceb")
-		(property "Reference" "U3"
-			(at 276.86 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LM2596S-3.3"
-			(at 276.86 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:TO-263-5_TabPin3"
-			(at 278.13 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2596.pdf"
-			(at 276.86 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "3.3V 3A Step-Down Voltage Regulator, TO-263"
-			(at 276.86 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 276.86 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 276.86 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 276.86 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "1443b638-ec02-40a0-8133-54c79282d2b5")
-		)
-		(pin "4"
-			(uuid "f73f4a1b-81c2-4276-9dc4-b3226468f321")
-		)
-		(pin "3"
-			(uuid "4fe7ddc4-aaee-44b9-ae9a-89bf233baefd")
-		)
-		(pin "5"
-			(uuid "ca2182d2-c8fa-4eaf-a304-cb2b5c3426a3")
-		)
-		(pin "1"
-			(uuid "ab5f7d1c-874b-42cb-aa3a-4649d1e6accb")
-		)
-		(instances
-			(project ""
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 255.27 83.82 90)
 		(unit 1)
@@ -27647,72 +27119,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 276.86 218.44 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "538becd0-e8be-4c5f-acc8-77d00aaeca80")
-		(property "Reference" "#PWR027"
-			(at 276.86 224.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 276.86 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 276.86 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 276.86 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "542ed144-bd88-4e3d-b9ff-8afc59a829d3")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR027")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 110.49 204.47 90)
 		(unit 1)
@@ -28163,101 +27569,6 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
-		(at 298.45 208.28 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "659768bc-45bd-4fe6-a7a6-94a78d6c2e4f")
-		(property "Reference" "L2"
-			(at 298.45 203.2 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "47u"
-			(at 298.45 205.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Inductor_THT:L_Radial_D10.5mm_P5.00mm_Abacron_AISR-01"
-			(at 298.45 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 298.45 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Inductor"
-			(at 298.45 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 298.45 208.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 298.45 208.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 298.45 208.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "32508e29-9d36-4a88-b22e-0e4949a99988")
-		)
-		(pin "1"
-			(uuid "bbdb64ca-fac0-4f64-9943-15a0c53d47ba")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "L2")
 					(unit 1)
 				)
 			)
@@ -30115,73 +29426,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 317.5 208.28 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "afab5444-0592-41d0-a567-b24364894d77")
-		(property "Reference" "#PWR030"
-			(at 313.69 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 321.31 208.2799 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 317.5 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 317.5 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 317.5 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "17cdb570-7e0c-499a-aaf9-476ad4ae432b")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Sea_Tongue_Symbol_Library:1049")
 		(at 59.69 134.62 0)
 		(unit 1)
@@ -30207,7 +29451,7 @@
 				)
 			)
 		)
-		(property "Footprint" "1049"
+		(property "Footprint" "Sea_Tongue_Footprint_Library:1049"
 			(at 76.2 229.54 0)
 			(effects
 				(font
@@ -30919,103 +30163,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 252.73 217.17 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b9f8ee38-ed99-4c4d-9827-0dddae016544")
-		(property "Reference" "C2"
-			(at 249.555 215.0109 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "120u"
-			(at 249.555 217.5509 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
-			(at 251.7648 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 252.73 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Polarized capacitor"
-			(at 252.73 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 252.73 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 252.73 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 252.73 217.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2af303f6-e4f4-4dd2-88bf-01a05ad415e1")
-		)
-		(pin "2"
-			(uuid "d31a35e7-0885-459e-9e12-ff87fed23864")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 34.29 68.58 90)
 		(unit 1)
@@ -31574,138 +30721,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 252.73 220.98 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c326b1a1-8364-4e9f-98a1-c4ea14e9f060")
-		(property "Reference" "#PWR025"
-			(at 252.73 227.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 252.73 226.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 252.73 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 252.73 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 252.73 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "816cf5b0-0411-495d-8ac4-db544facf736")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR025")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 307.34 223.52 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c4ffef8b-2952-48b4-a401-1e0e5d8303b5")
-		(property "Reference" "#PWR029"
-			(at 307.34 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 307.34 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 307.34 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 307.34 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 307.34 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3ebbf4ee-7724-4bbd-b497-cde1f8627170")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "ESP32-DEVKITC-VE:ESP32-DEVKITC-VE")
 		(at 139.065 48.26 0)
 		(unit 1)
@@ -32071,72 +31086,6 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "C10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 290.83 223.52 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d0382453-f4c0-4bc0-9d1c-fb7f85f6b9ce")
-		(property "Reference" "#PWR028"
-			(at 290.83 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 290.83 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 290.83 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 290.83 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 290.83 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a7e251a6-c22a-4275-be0d-2f462fd20bcb")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -33151,103 +32100,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 307.34 219.71 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e362af22-f70b-4d4f-af3a-d0e3a1fc90b1")
-		(property "Reference" "C3"
-			(at 310.515 217.5509 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "470u"
-			(at 310.515 220.0909 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
-			(at 308.3052 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 307.34 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Polarized capacitor"
-			(at 307.34 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 307.34 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 307.34 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 307.34 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "41d36fb9-f0e5-4a42-86e9-f93b869a0600")
-		)
-		(pin "2"
-			(uuid "54ce5e9e-9399-4d45-be65-46ed8a7c2b5a")
-		)
-		(instances
-			(project ""
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 169.545 48.26 90)
 		(unit 1)
@@ -33472,6 +32324,72 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 132.08 46.355 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e952c8a8-cca9-4889-be3a-e359a87cca85")
+		(property "Reference" "#PWR01"
+			(at 132.08 50.165 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 132.08 41.275 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 46.355 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 46.355 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 132.08 46.355 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0d496b55-5f1d-4e8f-8f24-1f191c860244")
+		)
+		(instances
+			(project "SeaToung"
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -33903,103 +32821,6 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 290.83 219.71 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f62ba39e-858c-4b70-bdef-14eed008f5cc")
-		(property "Reference" "D2"
-			(at 293.37 218.1224 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "D_Schottky"
-			(at 293.37 220.6624 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 290.83 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 290.83 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Schottky diode"
-			(at 290.83 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 290.83 219.71 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 290.83 219.71 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 290.83 219.71 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "568fef46-a893-4b7d-a89f-a3df81a8ec04")
-		)
-		(pin "2"
-			(uuid "20e7ac58-f672-4043-922e-582488592fe1")
-		)
-		(instances
-			(project "SeaToung"
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "D2")
 					(unit 1)
 				)
 			)
