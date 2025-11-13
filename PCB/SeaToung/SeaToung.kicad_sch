@@ -5624,322 +5624,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Simulation_SPICE:NMOS"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "Q"
-				(at 5.08 1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "NMOS"
-				(at 5.08 -1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_MOSFETs"
-				(at 0 -12.7 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "N-MOSFET transistor, drain/source/gate"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Sim.Device" "NMOS"
-				(at 0 -17.145 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Sim.Type" "VDMOS"
-				(at 0 -19.05 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Sim.Pins" "1=D 2=G 3=S"
-				(at 0 -15.24 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET simulation"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "NMOS_0_1"
-				(polyline
-					(pts
-						(xy 0.254 1.905) (xy 0.254 -1.905)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 0) (xy -2.54 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 2.286) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 0.508) (xy 0.762 -0.508)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.27) (xy 0.762 -2.286)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 1.651 0)
-					(radius 2.794)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 2.54) (xy 2.54 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 2.54 -1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "NMOS_1_1"
-				(pin input line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "G"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Transistor_FET:BSS138"
 			(pin_names
 				(hide yes)
@@ -6181,6 +5865,304 @@
 				)
 			)
 			(symbol "BSS138_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_FET:ZXMN2F30FH"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "ZXMN2F30FH"
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.diodes.com/assets/Datasheets/ZXMN2F30FH.pdf"
+				(at 5.08 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Description" "4.9A Id, 20V Vds, N-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "N-Channel MOSFET"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "ZXMN2F30FH_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "ZXMN2F30FH_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -6685,6 +6667,12 @@
 		(uuid "1c553525-2f11-4efc-b19e-0b3b9b4675d5")
 	)
 	(junction
+		(at 142.24 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "26f3076d-4de7-4e2a-a37e-4dee21563db8")
+	)
+	(junction
 		(at 304.8 208.28)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6763,6 +6751,12 @@
 		(uuid "73f317d2-eba3-41b7-b78c-ad16d210f226")
 	)
 	(junction
+		(at 129.54 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "78df73a1-20b5-481f-a69b-ac03363aedda")
+	)
+	(junction
 		(at 107.95 166.37)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6817,12 +6811,6 @@
 		(uuid "bf1a7e85-0c35-4bde-bd4f-219fabf194d9")
 	)
 	(junction
-		(at 129.54 246.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c03aa18a-8e64-49d1-9e74-555ee7fde17a")
-	)
-	(junction
 		(at 90.17 209.55)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6851,12 +6839,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cdf1ea4c-2e8c-4649-9e2b-3d95abe3bc5e")
-	)
-	(junction
-		(at 142.24 246.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ce67ee1e-d8f5-47a5-9d3c-a49b54321a3b")
 	)
 	(junction
 		(at 322.58 147.32)
@@ -24427,7 +24409,25 @@
 			"cQA1AEkAQQB3AHEAMABvAEsAMQBpAEUAQgBTAE8AVABFAGcAUwBCAHcARwBFAHEASwBBAGIAVgB6"
 			"AHQAUwBTAHAAeQBaAFIAVABBAGQAWgBKAFMAZQB5ADAAUQA3AEQAZwBCAEIAaAAwAGwAcABnADkA"
 			"SgBZAEUAQQBRAFQATQBoAHAAMABrAFUASgBjAGIAQQB1AGwAbgBUAFgAMwBIAEcAcAB1AFcAegBs"
-			"ADAAegB2AA=="
+			"ADAAegB2AHAAdQBXAHoAbAAwAHoAdgBuAE8AWgBKAEIAUQBDAFIAdAB1AFAATgB1AEoAWQBtADEA"
+			"VABnAHkAMgBrAFQAVwBoAEoANwBYAEcAZQBiAGEAQwA0AFcATwAwAEcALwBOADUAVgBmAE8AVwB6"
+			"AHEAdgB1ADIALwBYADQAcABYAGgAdgBYAGYAOAAwAC8AWgA3ACsANAA4ADgAOAA0AE8ANwBiADUA"
+			"bgBpAEIAUQB2ADcAZQB2AFkAMABHADAATwBBAHEAZQBWAE8AWgAvAHUAYwBLAFYAaABuAHAAYQBy"
+			"ADUAdwBaADUANgBvAHoAWgBlAHYAWABmAEgAZwA3AHQAMwB1AGQAbAB0AHIAOQA5ADYAegBrAFYA"
+			"NwBEAHgAOABxAE8ANwBmAHYANgBHAGgAbwAwAGsANwBVAHIAVQBJADEAZABmAHIAMQBoAHgANgBj"
+			"AGsATQBIAFQAKwAvAGMASQByAFEAdgBXAHQAWQBiACsARQA2AFgAOABrAHkATgBIAEgAeAA2AHYA"
+			"MQBZAGgAOABzAE4AMQBFAGgAVgBSAEwANABvAGEAUQBRADYAeQBxAEoASABQAG8AZQBwAHgAdQB0"
+			"AFcAbgBBAG0AQQByAFoANwAxAFEARABpAEEARwBMAHcASAAyACsAegBBAFYAcQBGAE8AVgBvADUA"
+			"TQBwAFcATwB5AHUAYwBsAHgAdQByAG0AVgBtAGcAVwAzADIALwB0AGIAVQAwAE4ARgBvAFAAbQBT"
+			"AFYAWQA0AHcAegBiADEAQgByAGoAbgBBAE4AZwAzAHgAUABXADIAUwBoAEoAMAB6AFQAVgBhAFcA"
+			"cABUAEoAMABPAEoAUwBHAGsAUwBPACsAMgBPAFIARwBtAHUAVQBDAGgAWABKACsASwBvAFcAcQAr"
+			"AE8AZQBYADYAUQBhAHMAcwBHADQAMQBnAHoASQBpAEgASABVAFYATQBKAFQAegB1AGQAbQBRADEA"
+			"SgBhAGsAZwBBAEEAcQBlAHAATgBvADYASQBrAEkAUQBMAFMAUgBvAEcAYQAyADIAaQB0AFUAbABU"
+			"AFQAOABsAEMAdgB0AEMAbwBOAHgAdgBOAEIATgBFAHEAWAB6AG8AZwBnAFQATABuAGUAOQBhADYA"
+			"MgBHAHAAQwA0AFkAdwBSAGcAcwBDADQAaABrADQAawBTAGkAbABJACsAbAA1AHEAVABCAEoARgBT"
+			"AGcAagBwAG8AUQBNAEoAVABNAHEAVABTAHEARQAxADEAbQBoAE4ASgBCAEEAUgBTAFMAQQBKAEEA"
+			"agBZAG0AMABxAGwAMQBJAEsAUQBnAEoAUQBXAGgASQAwAEkASABRAEMAUQBjAE8AMgBRAGcAUgBD"
+			"ADgATQBXAA=="
 		)
 	)
 	(global_label "VC1"
@@ -25746,7 +25746,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10M"
+		(property "Value" "100k"
 			(at 121.92 251.4599 0)
 			(effects
 				(font
@@ -27226,104 +27226,6 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "#PWR046")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Simulation_SPICE:NMOS")
-		(at 129.54 251.46 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3480e4c2-2e32-4dbf-9176-2953048564ab")
-		(property "Reference" "Q4"
-			(at 129.54 257.81 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "NMOS"
-			(at 129.54 260.35 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 132.08 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_MOSFETs"
-			(at 116.84 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "N-MOSFET transistor, drain/source/gate"
-			(at 129.54 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "NMOS"
-			(at 112.395 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" "VDMOS"
-			(at 110.49 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=D 2=G 3=S"
-			(at 114.3 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0bdf1d34-1395-424b-8aea-9a2a38d6c835")
-		)
-		(pin "2"
-			(uuid "c886292f-bead-4dfe-b7a1-c3bfd7f1853b")
-		)
-		(pin "3"
-			(uuid "27212056-c09f-412c-8729-efff87cf5515")
-		)
-		(instances
-			(project ""
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "Q4")
 					(unit 1)
 				)
 			)
@@ -30320,7 +30222,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10M"
+		(property "Value" "100k"
 			(at 156.21 251.4599 0)
 			(effects
 				(font
@@ -31889,105 +31791,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Simulation_SPICE:NMOS")
-		(at 142.24 251.46 90)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d9282f0e-994f-453c-9567-ed92902f339e")
-		(property "Reference" "Q3"
-			(at 142.24 257.81 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "NMOS"
-			(at 142.24 260.35 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_MOSFETs"
-			(at 154.94 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "N-MOSFET transistor, drain/source/gate"
-			(at 142.24 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "NMOS"
-			(at 159.385 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" "VDMOS"
-			(at 161.29 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=D 2=G 3=S"
-			(at 157.48 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "2375f8d7-fe7b-445a-97c0-51be1acb2ce8")
-		)
-		(pin "1"
-			(uuid "0e9f0f55-be5c-4f71-8f73-fc86713509c5")
-		)
-		(pin "2"
-			(uuid "4404c015-450b-4794-aff4-f8546b2c03a9")
-		)
-		(instances
-			(project ""
-				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
-					(reference "Q3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "RF_Module:RFM95W-868S2")
 		(at 46.99 63.5 0)
 		(unit 1)
@@ -32230,6 +32033,155 @@
 			(project "SeaToung"
 				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
 					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:ZXMN2F30FH")
+		(at 142.24 251.46 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dbcd560d-003e-4b88-ab65-cf721ecce099")
+		(property "Reference" "Q6"
+			(at 142.24 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZXMN2F30FH"
+			(at 142.24 260.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 144.145 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.diodes.com/assets/Datasheets/ZXMN2F30FH.pdf"
+			(at 146.05 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "4.9A Id, 20V Vds, N-Channel MOSFET, SOT-23"
+			(at 142.24 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "460ff90b-cafc-4e36-9005-8ddbd4b6d7f5")
+		)
+		(pin "2"
+			(uuid "654c94e6-2b8f-42af-a1c7-1aa396687587")
+		)
+		(pin "3"
+			(uuid "1e1595df-1b56-41b7-afe8-18f85d1c6fd3")
+		)
+		(instances
+			(project ""
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "Q6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:ZXMN2F30FH")
+		(at 129.54 251.46 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "df37be33-e2e0-444b-a4fb-493d4a69c885")
+		(property "Reference" "Q5"
+			(at 129.54 257.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZXMN2F30FH"
+			(at 129.54 260.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 127.635 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.diodes.com/assets/Datasheets/ZXMN2F30FH.pdf"
+			(at 125.73 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "4.9A Id, 20V Vds, N-Channel MOSFET, SOT-23"
+			(at 129.54 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "71fad1ae-36e4-4463-b332-bc098b618b43")
+		)
+		(pin "1"
+			(uuid "575ef80a-35d4-47ec-9c54-91dcf316e068")
+		)
+		(pin "3"
+			(uuid "0b26c1fa-8fb1-4846-b6eb-75f63d0dadb9")
+		)
+		(instances
+			(project ""
+				(path "/e406bb7c-1e85-4afa-a537-68569cf9d7af"
+					(reference "Q5")
 					(unit 1)
 				)
 			)
