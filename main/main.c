@@ -81,20 +81,20 @@ void read_data_to_buffer(uint8_t addr, char *buf)
 {
     uint8_t data[BUFFER_SIZE] = {0};
     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
-    strcpy(buf, (char*)data);  // store data in buf
+    // strcpy(buf, (char*)data);  // store data in buf
+    strcpy(buf, (char*)&data[1]);
 }
 
 void read_ec_to_buffer(uint8_t addr, char *buf)
 {
     uint8_t data[BUFFER_SIZE] = {0};
     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
-    strcpy(buf, (char*)data); // stores full EC,TDS,S,SG string
+    // strcpy(buf, (char*)data); 
+    strcpy(buf, (char*)&data[1]); // store data without first byte
 }
 
 void app_main(void)
 {
-    // --- DISABLE TASK WATCHDOG ---
-    esp_task_wdt_deinit();   // watchdog is now disabled
 
     i2c_init();
     
@@ -134,17 +134,17 @@ void app_main(void)
         printf("LoRa Sent -> %s\n", message);
         vTaskDelay(pdMS_TO_TICKS(2000));
        
-        printf("pH: ");
-        read_data(PH_ADDR);
-        printf(" ");
-        read_ec_data(EC_ADDR);
-        printf(" ");
-        printf("T: ");
-        read_data(T_ADDR);
-        printf(" ");
-        printf("DO: ");
-        read_data(DO_ADDR);
-        printf("\n");
+        // printf("pH: ");
+        // read_data(PH_ADDR);
+        // printf(" ");
+        // read_ec_data(EC_ADDR);
+        // printf(" ");
+        // printf("T: ");
+        // read_data(T_ADDR);
+        // printf(" ");
+        // printf("DO: ");
+        // read_data(DO_ADDR);
+        // printf("\n");
         vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
     }
 }
