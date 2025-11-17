@@ -5,17 +5,27 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lora.h"
-#include "esp_task_wdt.h"   // Add this include to control watchdog
-
+//i2c definitions
 #define I2C_MASTER_SCL_IO           22      // set your SCL pin
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
 #define I2C_MASTER_FREQ_HZ          100000  // 100kHz standard I2C
 #define I2C_MASTER_PORT             I2C_NUM_0
-
+//adresses
 #define PH_ADDR   0x63
 #define EC_ADDR   0x64
 #define T_ADDR    0x66
 #define DO_ADDR   0x02
+//ADC
+#define ADS1115_ADDR 0x48
+#define REG_CONVERSION 0x00
+#define REG_CONFIG     0x01
+
+#define OS_SINGLE      0x8000
+#define MUX_AIN0       0x4000
+#define PGA_6_144V     0x0000
+#define MODE_SINGLE    0x0100
+#define DR_128SPS      0x0080
+#define COMP_QUE_DIS   0x0003
 
 #define BUFFER_SIZE  32
 
@@ -34,6 +44,41 @@ esp_err_t i2c_init(void)
         return err;
     }
     return i2c_driver_install(I2C_MASTER_PORT, conf.mode, 0, 0, 0);
+}
+
+void ads1115_write16(uint8_t reg, uint16_t value)
+{
+    uint8_t data[3];
+    data[0] = reg;
+    data[1] = value >> 8;
+    data[2] = value & 0xFF;
+
+    i2c_master_write_to_device(I2C_MASTER_PORT, ADS1115_ADDR,
+                               data, 3, pdMS_TO_TICKS(100));
+}
+
+uint16_t ads1115_read16(uint8_t reg)
+{
+    uint8_t data[2];
+    i2c_master_write_to_device(I2C_MASTER_PORT, ADS1115_ADDR,
+                               &reg, 1, pdMS_TO_TICKS(100));
+    i2c_master_read_from_device(I2C_MASTER_PORT, ADS1115_ADDR,
+                                data, 2, pdMS_TO_TICKS(100));
+
+    return (data[0] << 8) | data[1];
+}
+
+int16_t ads1115_read_ain0()
+{
+    uint16_t config =
+        OS_SINGLE | MUX_AIN0 | PGA_6_144V | MODE_SINGLE |
+        DR_128SPS | COMP_QUE_DIS;
+
+    ads1115_write16(REG_CONFIG, config);
+
+    vTaskDelay(pdMS_TO_TICKS(10)); // wait for conversion
+
+    return (int16_t)ads1115_read16(REG_CONVERSION);
 }
 
 void send_command(uint8_t addr)
@@ -111,7 +156,7 @@ void app_main(void)
     char ec[BUFFER_SIZE];
     char t[BUFFER_SIZE];
     char do_val[BUFFER_SIZE];
-    char message[128];
+    char message[256];
    
     while (1)
     {
@@ -127,7 +172,10 @@ void app_main(void)
         read_data_to_buffer(T_ADDR, t);
         read_data_to_buffer(DO_ADDR, do_val);
 
-        snprintf(message, sizeof(message), "%s,%s,%s,%s", ph, ec, t, do_val);
+        int16_t raw = ads1115_read_ain0();
+        float voltage = raw * 6.144f / 32767.0f;
+
+        snprintf(message, sizeof(message), "%s,%s,%s,%s,%.3f", ph, ec, t, do_val, voltage);
 
         // Send via LoRa
         lora_send_packet((uint8_t*)message, strlen(message));
@@ -145,6 +193,6 @@ void app_main(void)
         // printf("DO: ");
         // read_data(DO_ADDR);
         // printf("\n");
-        vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
+        // vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
     }
 }
