@@ -182,7 +182,7 @@ void app_main(void)
     char message[256];
     double do_val_double;
     double do_val_double_mole;
-    double ec_double;
+    // double ec_double;
     while (1)
     {
         send_command(T_ADDR);
@@ -206,11 +206,11 @@ void app_main(void)
         do_val_double = strtod(do_val, NULL);
         do_val_double_mole = do_val_double * 30.42;
         double ec_vals[4];
-        int n = parse_csv_doubles(ec, ec_vals, 4);
-        if (n >= 1) {
-            ec_double = ec_vals[0];  // first value
-        }
-    
+        // int n = parse_csv_doubles(ec, ec_vals, 4);
+        // if (n >= 1) {
+        //     ec_double = ec_vals[0];  // first value
+        // }
+        parse_csv_doubles(ec, ec_vals, 4);
         // double inputs[4];
         // inputs[0] = strtod("18.003", NULL);
         // inputs[1] = strtod("214.3", NULL);
