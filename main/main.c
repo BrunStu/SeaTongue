@@ -5,7 +5,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lora.h"
-
+#include "model_alkalinity.c"
+#include "model_co2.c"
 //i2c definitions
 #define I2C_MASTER_SCL_IO           22      // set your SCL pin
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
@@ -29,6 +30,9 @@
 #define COMP_QUE_DIS   0x0003
 
 #define BUFFER_SIZE  32
+
+double score(double *input);   // alkalinity model
+double score2(double *input);  // co2 model
 
 esp_err_t i2c_init(void)
 {
@@ -158,12 +162,9 @@ void app_main(void)
     char t[BUFFER_SIZE];
     char do_val[BUFFER_SIZE];
     char message[256];
+    double do_val_double;
+    double do_val_double_mole;
 
-    //    // Number of features
-    // int n_features = 4;  
-    // // Number of output targets
-    // int n_targets = 2;
-    // float output[2];
     while (1)
     {
         send_command(T_ADDR);
@@ -186,11 +187,32 @@ void app_main(void)
         read_ec_to_buffer(EC_ADDR, ec);
         read_data_to_buffer(T_ADDR, t);
         read_data_to_buffer(DO_ADDR, do_val);
+        
+        do_val_double = strtod(do_val, NULL);
+        do_val_double_mole = do_val_double * 30.42;
+        // double inputs[4];
+        // inputs[0] = strtod("18.003", NULL);
+        // inputs[1] = strtod("214.3", NULL);
+        // inputs[2] = strtod("8.107", NULL);
+        // inputs[3] = strtod("36.534", NULL);
 
-        int16_t raw = ads1115_read_ain0();
-        float voltage = raw * 6.144f / 32767.0f;
+      
+     int16_t raw = ads1115_read_ain0();
+     float voltage = raw * 6.144f / 32767.0f;
 
-        snprintf(message, sizeof(message), "%s,%s,%s,%s,%.3f", ph, ec, t, do_val, voltage);
+    double inputs[4];
+    inputs[0] = strtod(t, NULL);        
+    inputs[1] = do_val_double_mole;    
+    inputs[2] = strtod(ph, NULL);       
+    inputs[3] = strtod(ec, NULL);   
+
+    // call models
+    double alkalinity = score(inputs);
+    double co2       = score2(inputs);
+    printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
+    printf("CO2: %.3f mg/L\n", co2);
+
+        snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, voltage, alkalinity, co2);
 
         // Send via LoRa
         lora_send_packet((uint8_t*)message, strlen(message));
