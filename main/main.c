@@ -5,6 +5,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lora.h"
+
 //i2c definitions
 #define I2C_MASTER_SCL_IO           22      // set your SCL pin
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
@@ -157,10 +158,24 @@ void app_main(void)
     char t[BUFFER_SIZE];
     char do_val[BUFFER_SIZE];
     char message[256];
-   
+
+    //    // Number of features
+    // int n_features = 4;  
+    // // Number of output targets
+    // int n_targets = 2;
+    // float output[2];
     while (1)
     {
         send_command(T_ADDR);
+
+        // vTaskDelay(pdMS_TO_TICKS(1000));
+        // read_data(T_ADDR);   
+        // char temp_cmd[BUFFER_SIZE];
+        // snprintf(temp_cmd, sizeof(temp_cmd), "R\r\n");
+        // send_command_string(PH_ADDR,temp_cmd);
+        // send_command_string(EC_ADDR,temp_cmd);
+        // send_command_string(DO_ADDR,temp_cmd);
+
         send_command(PH_ADDR);
         send_command(EC_ADDR);
         send_command(DO_ADDR);
