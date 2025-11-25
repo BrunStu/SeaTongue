@@ -187,14 +187,11 @@ void app_main(void)
     {
         send_command(T_ADDR);
 
-        // vTaskDelay(pdMS_TO_TICKS(1000));
-        // read_data(T_ADDR);   
-        // char temp_cmd[BUFFER_SIZE];
-        // snprintf(temp_cmd, sizeof(temp_cmd), "R\r\n");
-        // send_command_string(PH_ADDR,temp_cmd);
-        // send_command_string(EC_ADDR,temp_cmd);
-        // send_command_string(DO_ADDR,temp_cmd);
-
+        vTaskDelay(pdMS_TO_TICKS(1000)); 
+        char temp_cmd[BUFFER_SIZE];
+        send_command_string(PH_ADDR,temp_cmd);
+        send_command_string(EC_ADDR,temp_cmd);
+        send_command_string(DO_ADDR,temp_cmd);
         send_command(PH_ADDR);
         send_command(EC_ADDR);
         send_command(DO_ADDR);
