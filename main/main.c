@@ -143,6 +143,24 @@ void read_ec_to_buffer(uint8_t addr, char *buf)
     strcpy(buf, (char*)&data[1]); // store data without first byte
 }
 
+static int parse_csv_doubles(const char *buf, double out[], int max_out)
+{
+    if (!buf || max_out <= 0) return 0;
+
+    char tmp[BUFFER_SIZE];
+    strncpy(tmp, buf, sizeof(tmp) - 1);
+    tmp[sizeof(tmp) - 1] = '\0';
+
+    char *tok = strtok(tmp, ",");
+    int i = 0;
+    while (tok && i < max_out) {
+        out[i] = strtod(tok, NULL);
+        ++i;
+        tok = strtok(NULL, ",");
+    }
+    return i;
+}
+
 void app_main(void)
 {
 
@@ -164,7 +182,7 @@ void app_main(void)
     char message[256];
     double do_val_double;
     double do_val_double_mole;
-
+    double ec_double;
     while (1)
     {
         send_command(T_ADDR);
@@ -190,29 +208,36 @@ void app_main(void)
         
         do_val_double = strtod(do_val, NULL);
         do_val_double_mole = do_val_double * 30.42;
+        double ec_vals[4];
+        int n = parse_csv_doubles(ec, ec_vals, 4);
+        if (n >= 1) {
+            ec_double = ec_vals[0];  // first value
+        }
+    
         // double inputs[4];
         // inputs[0] = strtod("18.003", NULL);
         // inputs[1] = strtod("214.3", NULL);
         // inputs[2] = strtod("8.107", NULL);
         // inputs[3] = strtod("36.534", NULL);
 
-      
+
      int16_t raw = ads1115_read_ain0();
      float voltage = raw * 6.144f / 32767.0f;
-
+    float turbidity = -1120.4*voltage*voltage + 5742.3*voltage - 4352.9;
     double inputs[4];
     inputs[0] = strtod(t, NULL);        
     inputs[1] = do_val_double_mole;    
     inputs[2] = strtod(ph, NULL);       
-    inputs[3] = strtod(ec, NULL);   
+    inputs[3] = ec_vals[1]; 
 
+    
     // call models
     double alkalinity = score(inputs);
     double co2       = score2(inputs);
-    printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
-    printf("CO2: %.3f mg/L\n", co2);
+    // printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
+    // printf("CO2: %.3f mg/L\n", co2);
 
-        snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, voltage, alkalinity, co2);
+        snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
 
         // Send via LoRa
         lora_send_packet((uint8_t*)message, strlen(message));
