@@ -7,6 +7,8 @@
 #include "lora.h"
 #include "model_alkalinity.c"
 #include "model_co2.c"
+
+
 //i2c definitions
 #define I2C_MASTER_SCL_IO           22      // set your SCL pin
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
@@ -29,10 +31,52 @@
 #define DR_128SPS      0x0080
 #define COMP_QUE_DIS   0x0003
 
+
+#define BQ76905_ADDR      0x08
+#define BQ769_CELL1_H 0x14
+#define BQ769_CELL1_L 0x15
+#define BQ769_CELL2_H 0x1C
+#define BQ769_CELL2_L 0x1D
+
+#define BQ769_CURR_REG 0x3A  
+#define SHUNT_RESISTOR 0.005f  // 5 mOhm
+
+
 #define BUFFER_SIZE  32
 
 double score(double *input);   // alkalinity model
 double score2(double *input);  // co2 model
+
+
+int16_t bq76905_read_current(void) {
+    uint8_t raw[2] = {0};
+    uint8_t reg = BQ769_CURR_REG;
+
+    if (i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, &reg, 1, pdMS_TO_TICKS(100)) != ESP_OK)
+        return 0;
+    if (i2c_master_read_from_device(I2C_MASTER_PORT, BQ76905_ADDR, raw, 2, pdMS_TO_TICKS(100)) != ESP_OK)
+        return 0;
+
+    return (raw[0] << 8) | raw[1];  // raw counts
+}
+
+float get_current_mA(void) {
+    int16_t raw = bq76905_read_current(); // read 0x3A CC1 Current register
+    // The datasheet default CC1 gain is 524, offset = 0
+    float current_mA = ((float)raw * 524.0f / 32.0f) / SHUNT_RESISTOR; 
+    return current_mA; // already in mA
+}
+
+
+uint16_t bq76905_read_cell(uint8_t reg_high, uint8_t reg_low) {
+    uint8_t raw[2] = {0};
+    if (i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, &reg_high, 1, pdMS_TO_TICKS(100)) != ESP_OK)
+        return 0;
+    if (i2c_master_read_from_device(I2C_MASTER_PORT, BQ76905_ADDR, raw, 2, pdMS_TO_TICKS(100)) != ESP_OK)
+        return 0;
+    return (raw[0] << 8) | raw[1]; // 16-bit ADC reading
+}
+
 
 esp_err_t i2c_init(void)
 {
@@ -165,7 +209,9 @@ void app_main(void)
 {
 
     i2c_init();
-    
+
+
+
     if (!lora_init()) {
         printf("LoRa init failed!\n");
         while(1);
@@ -220,7 +266,8 @@ void app_main(void)
 
      int16_t raw = ads1115_read_ain0();
      float voltage = raw * 6.144f / 32767.0f;
-    float turbidity = -1120.4*voltage*voltage + 5742.3*voltage - 4352.9;
+    //float turbidity = -1120.4*voltage*voltage + 5742.3*voltage - 4352.9;
+    float turbidity = 284.027870*voltage*voltage - 2742.644122*voltage + 6349.176763;
     double inputs[4];
     inputs[0] = strtod(t, NULL);        
     inputs[1] = do_val_double_mole;    
@@ -233,8 +280,24 @@ void app_main(void)
     double co2       = score2(inputs);
     // printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
     // printf("CO2: %.3f mg/L\n", co2);
+    uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
+    uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
 
-        snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
+float cell1_volts = ((float)cell1_raw / 65535.0f * 5.0f) * 1.1279;
+float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
+
+    float current_mA = get_current_mA();
+    printf("Current = %.2f mA\n", current_mA);
+
+    printf("Cell1 = %.3f V, Cell2 = %.3f V\n", cell1_volts, cell2_volts);
+
+
+        // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
+       snprintf(message, sizeof(message),
+         "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f",
+         ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
+         cell1_volts, cell2_volts, current_mA);
+
 
         // Send via LoRa
         lora_send_packet((uint8_t*)message, strlen(message));
