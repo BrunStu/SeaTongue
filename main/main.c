@@ -32,7 +32,7 @@
 #define COMP_QUE_DIS   0x0003
 
 
-#define BQ76905_ADDR      0x08
+#define BQ76905_ADDR  0x08
 #define BQ769_CELL1_H 0x14
 #define BQ769_CELL1_L 0x15
 #define BQ769_CELL2_H 0x1C
@@ -47,6 +47,43 @@
 
 double score(double *input);   // alkalinity model
 double score2(double *input);  // co2 model
+
+
+
+// esp_err_t bq76905_write8_addr(uint16_t addr16, uint8_t value)
+// {
+//     uint8_t data[3];
+//     data[0] = (addr16 >> 8) & 0xFF; // address MSB
+//     data[1] = addr16 & 0xFF;        // address LSB
+//     data[2] = value;
+//     return i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, data, 3, pdMS_TO_TICKS(100));
+// }
+
+esp_err_t bq76905_write16_addr(uint8_t addr8, uint16_t value)
+{
+    uint8_t data[3];
+    data[0] = addr8;                    // address LSB first
+    data[1] = value & 0xFF;             // value LSB first
+    data[2] = (value >> 8) & 0xFF;      // value MSB
+    return i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, data, 3, pdMS_TO_TICKS(100));
+}
+
+void bq_force_fets_on(void) {
+    uint16_t cmd = 0x0022;  // CHG + DSG + PCHG + PDSG
+    bq76905_write16_addr(0x3E, cmd);
+}
+// Helper: read 8-bit from 16-bit register address
+esp_err_t bq76905_read8_addr(uint16_t addr16, uint8_t *out)
+{
+    uint8_t addr[2];
+    addr[0] = (addr16 >> 8) & 0xFF;
+    addr[1] = addr16 & 0xFF;
+    esp_err_t err = i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, addr, 2, pdMS_TO_TICKS(100));
+    if (err != ESP_OK) return err;
+    return i2c_master_read_from_device(I2C_MASTER_PORT, BQ76905_ADDR, out, 1, pdMS_TO_TICKS(100));
+}
+
+
 
 
 int16_t bq76905_read_current(void) {
@@ -77,6 +114,7 @@ uint16_t bq76905_read_cell(uint8_t reg_high, uint8_t reg_low) {
         return 0;
     return (raw[0] << 8) | raw[1]; // 16-bit ADC reading
 }
+
 
 
 esp_err_t i2c_init(void)
@@ -206,12 +244,44 @@ static int parse_csv_doubles(const char *buf, double out[], int max_out)
     return i;
 }
 
+uint16_t bq76905_read16(uint8_t reg)
+{
+    uint8_t data[2] = {0};
+
+    // Write the register address we want to read
+    esp_err_t err = i2c_master_write_to_device(
+        I2C_MASTER_PORT, BQ76905_ADDR,
+        &reg, 1,
+        pdMS_TO_TICKS(100)
+    );
+    if (err != ESP_OK) {
+        printf("I2C write failed\n");
+        return 0;
+    }
+
+    // Read two bytes
+    err = i2c_master_read_from_device(
+        I2C_MASTER_PORT, BQ76905_ADDR,
+        data, 2,
+        pdMS_TO_TICKS(100)
+    );
+    if (err != ESP_OK) {
+        printf("I2C read failed\n");
+        return 0;
+    }
+
+    // Combine MSB + LSB
+    return (data[1] << 8) | data[0];
+}
 void app_main(void)
 {
 
     i2c_init();
 
-
+   
+ 
+    
+    
 
     if (!lora_init()) {
         printf("LoRa init failed!\n");
@@ -233,22 +303,23 @@ void app_main(void)
     while (1)
     {
         send_command(T_ADDR);
-
+        bq_force_fets_on();
+        uint16_t cell1 = bq76905_read16(0x40);
         vTaskDelay(pdMS_TO_TICKS(1000)); 
         char temp_cmd[BUFFER_SIZE];
-        send_command_string(PH_ADDR,temp_cmd);
-        send_command_string(EC_ADDR,temp_cmd);
-        send_command_string(DO_ADDR,temp_cmd);
-        send_command(PH_ADDR);
-        send_command(EC_ADDR);
-        send_command(DO_ADDR);
+        // send_command_string(PH_ADDR,temp_cmd);
+        // send_command_string(EC_ADDR,temp_cmd);
+        // send_command_string(DO_ADDR,temp_cmd);
+        // send_command(PH_ADDR);
+        // send_command(EC_ADDR);
+        // send_command(DO_ADDR);
 
         vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
         
-        read_data_to_buffer(PH_ADDR, ph);
-        read_ec_to_buffer(EC_ADDR, ec);
-        read_data_to_buffer(T_ADDR, t);
-        read_data_to_buffer(DO_ADDR, do_val);
+        // read_data_to_buffer(PH_ADDR, ph);
+        // read_ec_to_buffer(EC_ADDR, ec);
+        // read_data_to_buffer(T_ADDR, t);
+        // read_data_to_buffer(DO_ADDR, do_val);
         
         do_val_double = strtod(do_val, NULL);
         do_val_double_mole = do_val_double * 30.42;
@@ -268,7 +339,9 @@ void app_main(void)
     //  int16_t raw = ads1115_read_ain0();
     //  float voltage = raw * 6.144f / 32767.0f;
     // float turbidity = 81.42f * voltage * voltage - 1892.66f * voltage + 5221.70f;
-
+      
+     
+    printf("Cell1 raw = %x\n", cell1);
     float voltage_sum = 0.0f;
 
     for (int i = 0; i < NUM_SAMPLES; i++) {
@@ -304,8 +377,8 @@ void app_main(void)
     uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
     uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
 
-float cell1_volts = ((float)cell1_raw / 65535.0f * 5.0f) * 1.1279;
-float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
+float cell1_volts = ((float)cell1_raw / 65535.0f * 5.5f);
+float cell2_volts = ((float)cell2_raw / 65535.0f * 5.5f);
 
     float current_mA = get_current_mA();
     printf("Current = %.2f mA\n", current_mA);
@@ -315,9 +388,9 @@ float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
 
         // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
        snprintf(message, sizeof(message),
-         "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f",
+         "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f,%x",
          ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
-         cell1_volts, cell2_volts, current_mA);
+         cell1_volts, cell2_volts, current_mA,cell1);
 
 
         // Send via LoRa
