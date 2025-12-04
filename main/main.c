@@ -43,6 +43,7 @@
 
 
 #define BUFFER_SIZE  32
+#define NUM_SAMPLES 10
 
 double score(double *input);   // alkalinity model
 double score2(double *input);  // co2 model
@@ -264,10 +265,30 @@ void app_main(void)
         // inputs[3] = strtod("36.534", NULL);
 
 
-     int16_t raw = ads1115_read_ain0();
-     float voltage = raw * 6.144f / 32767.0f;
-    //float turbidity = -1120.4*voltage*voltage + 5742.3*voltage - 4352.9;
-    float turbidity = 284.027870*voltage*voltage - 2742.644122*voltage + 6349.176763;
+    //  int16_t raw = ads1115_read_ain0();
+    //  float voltage = raw * 6.144f / 32767.0f;
+    // float turbidity = 81.42f * voltage * voltage - 1892.66f * voltage + 5221.70f;
+
+    float voltage_sum = 0.0f;
+
+    for (int i = 0; i < NUM_SAMPLES; i++) {
+        int16_t raw = ads1115_read_ain0();
+        float voltage = raw * 6.144f / 32767.0f;
+        voltage_sum += voltage;
+        // Optional: small delay between samples, e.g., delay(10);
+    }
+
+    float voltage_avg = voltage_sum / NUM_SAMPLES;
+
+    // Now compute turbidity using averaged voltage
+    float turbidity = 110.5f * voltage_avg * voltage_avg - 2021.0f * voltage_avg + 5362.0f;
+    if (turbidity < 0.0f) turbidity = 0.0f;
+
+    // float turbidity = 110.5f * voltage * voltage- 2021.0f * voltage+ 5362.0f;
+    // if (turbidity < 0.0f) turbidity = 0.0f;
+    // printf("turbidity voltage: %.3f V\n", voltage);
+
+  
     double inputs[4];
     inputs[0] = strtod(t, NULL);        
     inputs[1] = do_val_double_mole;    
@@ -280,23 +301,23 @@ void app_main(void)
     double co2       = score2(inputs);
     // printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
     // printf("CO2: %.3f mg/L\n", co2);
-    uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
-    uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
+//     uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
+//     uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
 
-float cell1_volts = ((float)cell1_raw / 65535.0f * 5.0f) * 1.1279;
-float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
+// float cell1_volts = ((float)cell1_raw / 65535.0f * 5.0f) * 1.1279;
+// float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
 
-    float current_mA = get_current_mA();
-    printf("Current = %.2f mA\n", current_mA);
+//     float current_mA = get_current_mA();
+//     printf("Current = %.2f mA\n", current_mA);
 
-    printf("Cell1 = %.3f V, Cell2 = %.3f V\n", cell1_volts, cell2_volts);
+//     printf("Cell1 = %.3f V, Cell2 = %.3f V\n", cell1_volts, cell2_volts);
 
 
-        // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
-       snprintf(message, sizeof(message),
-         "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f",
-         ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
-         cell1_volts, cell2_volts, current_mA);
+        snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
+    //    snprintf(message, sizeof(message),
+    //      "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f",
+    //      ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
+    //      cell1_volts, cell2_volts, current_mA);
 
 
         // Send via LoRa
