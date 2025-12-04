@@ -62,7 +62,7 @@ int16_t bq76905_read_current(void) {
 }
 
 float get_current_mA(void) {
-    int16_t raw = bq76905_read_current(); // read 0x3A CC1 Current register
+    uint16_t raw = bq76905_read_current(); // read 0x3A CC1 Current register
     // The datasheet default CC1 gain is 524, offset = 0
     float current_mA = ((float)raw * 524.0f / 32.0f) / SHUNT_RESISTOR; 
     return current_mA; // already in mA
@@ -301,23 +301,23 @@ void app_main(void)
     double co2       = score2(inputs);
     // printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
     // printf("CO2: %.3f mg/L\n", co2);
-//     uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
-//     uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
+    uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
+    uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
 
-// float cell1_volts = ((float)cell1_raw / 65535.0f * 5.0f) * 1.1279;
-// float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
+float cell1_volts = ((float)cell1_raw / 65535.0f * 5.0f) * 1.1279;
+float cell2_volts = ((float)cell2_raw / 65535.0f * 5.0f) * 0.8594;
 
-//     float current_mA = get_current_mA();
-//     printf("Current = %.2f mA\n", current_mA);
+    float current_mA = get_current_mA();
+    printf("Current = %.2f mA\n", current_mA);
 
-//     printf("Cell1 = %.3f V, Cell2 = %.3f V\n", cell1_volts, cell2_volts);
+    printf("Cell1 = %.3f V, Cell2 = %.3f V\n", cell1_volts, cell2_volts);
 
 
-        snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
-    //    snprintf(message, sizeof(message),
-    //      "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f",
-    //      ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
-    //      cell1_volts, cell2_volts, current_mA);
+        // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
+       snprintf(message, sizeof(message),
+         "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f",
+         ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
+         cell1_volts, cell2_volts, current_mA);
 
 
         // Send via LoRa
