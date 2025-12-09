@@ -50,14 +50,7 @@ double score2(double *input);  // co2 model
 
 
 
-// esp_err_t bq76905_write8_addr(uint16_t addr16, uint8_t value)
-// {
-//     uint8_t data[3];
-//     data[0] = (addr16 >> 8) & 0xFF; // address MSB
-//     data[1] = addr16 & 0xFF;        // address LSB
-//     data[2] = value;
-//     return i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, data, 3, pdMS_TO_TICKS(100));
-// }
+
 
 esp_err_t bq76905_write16_addr(uint8_t addr8, uint16_t value)
 {
@@ -95,7 +88,7 @@ int16_t bq76905_read_current(void) {
     if (i2c_master_read_from_device(I2C_MASTER_PORT, BQ76905_ADDR, raw, 2, pdMS_TO_TICKS(100)) != ESP_OK)
         return 0;
 
-    return (raw[0] << 8) | raw[1];  // raw counts
+    return ((raw[1] << 8) | raw[0]);  // raw counts
 }
 
 float get_current_mA(void) {
@@ -112,7 +105,7 @@ uint16_t bq76905_read_cell(uint8_t reg_high, uint8_t reg_low) {
         return 0;
     if (i2c_master_read_from_device(I2C_MASTER_PORT, BQ76905_ADDR, raw, 2, pdMS_TO_TICKS(100)) != ESP_OK)
         return 0;
-    return (raw[0] << 8) | raw[1]; // 16-bit ADC reading
+    return (raw[1] << 8) | raw[0]; // 16-bit ADC reading
 }
 
 
@@ -278,11 +271,6 @@ void app_main(void)
 
     i2c_init();
 
-   
- 
-    
-    
-
     if (!lora_init()) {
         printf("LoRa init failed!\n");
         while(1);
@@ -296,59 +284,51 @@ void app_main(void)
     char ec[BUFFER_SIZE];
     char t[BUFFER_SIZE];
     char do_val[BUFFER_SIZE];
+    char temp_cmd[BUFFER_SIZE];
     char message[256];
     double do_val_double;
     double do_val_double_mole;
-    // double ec_double;
+    double ec_vals[4];
+
+
+    bq_force_fets_on();
+
+
     while (1)
     {
-        send_command(T_ADDR);
-        bq_force_fets_on();
         uint16_t cell1 = bq76905_read16(0x40);
+        
+        send_command(T_ADDR);
         vTaskDelay(pdMS_TO_TICKS(1000)); 
-        char temp_cmd[BUFFER_SIZE];
-        // send_command_string(PH_ADDR,temp_cmd);
-        // send_command_string(EC_ADDR,temp_cmd);
-        // send_command_string(DO_ADDR,temp_cmd);
-        // send_command(PH_ADDR);
-        // send_command(EC_ADDR);
-        // send_command(DO_ADDR);
+        
+        send_command_string(PH_ADDR,temp_cmd);
+        send_command_string(EC_ADDR,temp_cmd);
+        send_command_string(DO_ADDR,temp_cmd);
+        send_command(PH_ADDR);
+        send_command(EC_ADDR);
+        send_command(DO_ADDR);
 
         vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
         
-        // read_data_to_buffer(PH_ADDR, ph);
-        // read_ec_to_buffer(EC_ADDR, ec);
-        // read_data_to_buffer(T_ADDR, t);
-        // read_data_to_buffer(DO_ADDR, do_val);
+        read_data_to_buffer(PH_ADDR, ph);
+        read_ec_to_buffer(EC_ADDR, ec);
+        read_data_to_buffer(T_ADDR, t);
+        read_data_to_buffer(DO_ADDR, do_val);
         
         do_val_double = strtod(do_val, NULL);
         do_val_double_mole = do_val_double * 30.42;
-        double ec_vals[4];
-        // int n = parse_csv_doubles(ec, ec_vals, 4);
-        // if (n >= 1) {
-        //     ec_double = ec_vals[0];  // first value
-        // }
+      
         parse_csv_doubles(ec, ec_vals, 4);
-        // double inputs[4];
-        // inputs[0] = strtod("18.003", NULL);
-        // inputs[1] = strtod("214.3", NULL);
-        // inputs[2] = strtod("8.107", NULL);
-        // inputs[3] = strtod("36.534", NULL);
 
-
-    //  int16_t raw = ads1115_read_ain0();
-    //  float voltage = raw * 6.144f / 32767.0f;
-    // float turbidity = 81.42f * voltage * voltage - 1892.66f * voltage + 5221.70f;
       
      
-    printf("Cell1 raw = %x\n", cell1);
+
     float voltage_sum = 0.0f;
 
     for (int i = 0; i < NUM_SAMPLES; i++) {
         int16_t raw = ads1115_read_ain0();
         float voltage = raw * 6.144f / 32767.0f;
         voltage_sum += voltage;
-        // Optional: small delay between samples, e.g., delay(10);
     }
 
     float voltage_avg = voltage_sum / NUM_SAMPLES;
@@ -357,9 +337,6 @@ void app_main(void)
     float turbidity = 110.5f * voltage_avg * voltage_avg - 2021.0f * voltage_avg + 5362.0f;
     if (turbidity < 0.0f) turbidity = 0.0f;
 
-    // float turbidity = 110.5f * voltage * voltage- 2021.0f * voltage+ 5362.0f;
-    // if (turbidity < 0.0f) turbidity = 0.0f;
-    // printf("turbidity voltage: %.3f V\n", voltage);
 
   
     double inputs[4];
@@ -372,18 +349,13 @@ void app_main(void)
     // call models
     double alkalinity = score(inputs);
     double co2       = score2(inputs);
-    // printf("Alkalinity: %.3f mg/L as CaCO3\n", alkalinity);
-    // printf("CO2: %.3f mg/L\n", co2);
     uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
     uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
 
-float cell1_volts = ((float)cell1_raw / 65535.0f * 5.5f);
-float cell2_volts = ((float)cell2_raw / 65535.0f * 5.5f);
+    float cell1_volts = ((float)cell1_raw / 65535.0f * 5.5f);
+    float cell2_volts = ((float)cell2_raw / 65535.0f * 5.5f);
 
-    float current_mA = get_current_mA();
-    printf("Current = %.2f mA\n", current_mA);
-
-    printf("Cell1 = %.3f V, Cell2 = %.3f V\n", cell1_volts, cell2_volts);
+    int16_t current_mA = bq76905_read_current() / 5;
 
 
         // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
