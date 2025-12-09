@@ -39,11 +39,13 @@
 #define BQ769_CELL2_L 0x1D
 
 #define BQ769_CURR_REG 0x3A  
-#define SHUNT_RESISTOR 0.005f  // 5 mOhm
+
 
 
 #define BUFFER_SIZE  32
 #define NUM_SAMPLES 10
+
+static float tempdata = 0.0;
 
 double score(double *input);   // alkalinity model
 double score2(double *input);  // co2 model
@@ -89,13 +91,6 @@ int16_t bq76905_read_current(void) {
         return 0;
 
     return ((raw[1] << 8) | raw[0]);  // raw counts
-}
-
-float get_current_mA(void) {
-    uint16_t raw = bq76905_read_current(); // read 0x3A CC1 Current register
-    // The datasheet default CC1 gain is 524, offset = 0
-    float current_mA = ((float)raw * 524.0f / 32.0f) / SHUNT_RESISTOR; 
-    return current_mA; // already in mA
 }
 
 
@@ -184,6 +179,9 @@ void read_data(uint8_t addr)
     uint8_t data[BUFFER_SIZE] = {0};
     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
     printf("%s", (char*)data);
+    if (addr == T_ADDR) {
+        tempdata = atof((char*)data);
+    }
 }
 
 void read_ec_data(uint8_t addr)
@@ -300,13 +298,12 @@ void app_main(void)
         
         send_command(T_ADDR);
         vTaskDelay(pdMS_TO_TICKS(1000)); 
-        
+        read_data(T_ADDR);
+        snprintf(temp_cmd, sizeof(temp_cmd), "RT,%.2f", tempdata);
         send_command_string(PH_ADDR,temp_cmd);
         send_command_string(EC_ADDR,temp_cmd);
         send_command_string(DO_ADDR,temp_cmd);
-        send_command(PH_ADDR);
-        send_command(EC_ADDR);
-        send_command(DO_ADDR);
+
 
         vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
         
