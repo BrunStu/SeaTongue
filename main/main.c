@@ -287,7 +287,10 @@ void app_main(void)
     double do_val_double;
     double do_val_double_mole;
     double ec_vals[4];
-
+    double final_ec;
+    double final_tds;
+    double final_salinity;
+    double final_sg;
 
     bq_force_fets_on();
 
@@ -333,14 +336,18 @@ void app_main(void)
     // Now compute turbidity using averaged voltage
     float turbidity = 110.5f * voltage_avg * voltage_avg - 2021.0f * voltage_avg + 5362.0f;
     if (turbidity < 0.0f) turbidity = 0.0f;
-
+    
+    final_ec=ec_vals[0]*2;
+    final_tds=ec_vals[1]*2;
+    final_salinity=ec_vals[2]*2;
+    final_sg=ec_vals[3]*2;
 
   
     double inputs[4];
     inputs[0] = strtod(t, NULL);        
     inputs[1] = do_val_double_mole;    
     inputs[2] = strtod(ph, NULL);       
-    inputs[3] = ec_vals[1]; 
+    inputs[3] = final_salinity; 
 
     
     // call models
@@ -357,8 +364,8 @@ void app_main(void)
 
         // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
        snprintf(message, sizeof(message),
-         "%s,%s,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f,%x",
-         ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2,
+         "%s,%.3f,%.3f,%.3f,%.3f,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%x",
+         ph, final_ec, final_tds, final_salinity, final_sg, t, do_val_double_mole, turbidity, alkalinity, co2,
          cell1_volts, cell2_volts, current_mA,cell1);
 
 
