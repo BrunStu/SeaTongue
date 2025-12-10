@@ -393,23 +393,23 @@ void app_main(void)
             cell1_raw, cell2_raw, current_mA);
 
 
-            // Send via LoRa
-            lora_send_packet((uint8_t*)message, strlen(message));
-            printf("LoRa Sent -> %s\n", message);
-            vTaskDelay(pdMS_TO_TICKS(2000));
+        // Send via LoRa
+        lora_send_packet((uint8_t*)message, strlen(message));
+        printf("LoRa Sent -> %s\n", message);
+        vTaskDelay(pdMS_TO_TICKS(2000));
         
-            // Debug prints 
-            // printf("pH: ");
-            // read_data(PH_ADDR);
-            // printf(" ");
-            // read_ec_data(EC_ADDR);
-            // printf(" ");
-            // printf("T: ");
-            // read_data(T_ADDR);
-            // printf(" ");
-            // printf("DO: ");
-            // read_data(DO_ADDR);
-            // printf("\n");
-            // vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
+        // Debug prints 
+        // printf("pH: ");
+        // read_data(PH_ADDR);
+        // printf(" ");
+        // read_ec_data(EC_ADDR);
+        // printf(" ");
+        // printf("T: ");
+        // read_data(T_ADDR);
+        // printf(" ");
+        // printf("DO: ");
+        // read_data(DO_ADDR);
+        // printf("\n");
+        // vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
     }
 }
