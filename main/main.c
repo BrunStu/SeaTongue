@@ -14,12 +14,12 @@
 #define I2C_MASTER_SDA_IO           21      // set your SDA pin
 #define I2C_MASTER_FREQ_HZ          100000  // 100kHz standard I2C
 #define I2C_MASTER_PORT             I2C_NUM_0
-//adresses
+//Sensor addresses
 #define PH_ADDR   0x63
 #define EC_ADDR   0x64
 #define T_ADDR    0x66
 #define DO_ADDR   0x02
-//ADC
+//ADC addresses
 #define ADS1115_ADDR 0x48
 #define REG_CONVERSION 0x00
 #define REG_CONFIG     0x01
@@ -31,7 +31,7 @@
 #define DR_128SPS      0x0080
 #define COMP_QUE_DIS   0x0003
 
-
+//BMS definitions
 #define BQ76905_ADDR  0x08
 #define BQ769_CELL1_H 0x14
 #define BQ769_CELL1_L 0x15
@@ -53,7 +53,7 @@ double score2(double *input);  // co2 model
 
 
 
-
+//BMS helper: write 16-bit to 8-bit register address
 esp_err_t bq76905_write16_addr(uint8_t addr8, uint16_t value)
 {
     uint8_t data[3];
@@ -63,11 +63,13 @@ esp_err_t bq76905_write16_addr(uint8_t addr8, uint16_t value)
     return i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, data, 3, pdMS_TO_TICKS(100));
 }
 
+//BMS helper: FET autonomous mode on 
 void bq_force_fets_on(void) {
     uint16_t cmd = 0x0022;  // CHG + DSG + PCHG + PDSG
     bq76905_write16_addr(0x3E, cmd);
 }
-// Helper: read 8-bit from 16-bit register address
+
+//BMS helper: read 8-bit from 16-bit register address
 esp_err_t bq76905_read8_addr(uint16_t addr16, uint8_t *out)
 {
     uint8_t addr[2];
@@ -80,7 +82,7 @@ esp_err_t bq76905_read8_addr(uint16_t addr16, uint8_t *out)
 
 
 
-
+//BMS helper: read current in mA
 int16_t bq76905_read_current(void) {
     uint8_t raw[2] = {0};
     uint8_t reg = BQ769_CURR_REG;
@@ -93,7 +95,7 @@ int16_t bq76905_read_current(void) {
     return ((raw[1] << 8) | raw[0]);  // raw counts
 }
 
-
+//BMS helper: read cell voltage 
 uint16_t bq76905_read_cell(uint8_t reg_high, uint8_t reg_low) {
     uint8_t raw[2] = {0};
     if (i2c_master_write_to_device(I2C_MASTER_PORT, BQ76905_ADDR, &reg_high, 1, pdMS_TO_TICKS(100)) != ESP_OK)
@@ -104,7 +106,7 @@ uint16_t bq76905_read_cell(uint8_t reg_high, uint8_t reg_low) {
 }
 
 
-
+//I2C initialization
 esp_err_t i2c_init(void)
 {
     i2c_config_t conf = {
@@ -122,6 +124,8 @@ esp_err_t i2c_init(void)
     return i2c_driver_install(I2C_MASTER_PORT, conf.mode, 0, 0, 0);
 }
 
+//ADS1115 helper functions write 16-bit
+
 void ads1115_write16(uint8_t reg, uint16_t value)
 {
     uint8_t data[3];
@@ -133,6 +137,8 @@ void ads1115_write16(uint8_t reg, uint16_t value)
                                data, 3, pdMS_TO_TICKS(100));
 }
 
+//ADS1115 helper functions read 16-bit
+
 uint16_t ads1115_read16(uint8_t reg)
 {
     uint8_t data[2];
@@ -143,6 +149,9 @@ uint16_t ads1115_read16(uint8_t reg)
 
     return (data[0] << 8) | data[1];
 }
+
+
+//ADS1115 read AIN0 single-ended configuration
 
 int16_t ads1115_read_ain0()
 {
@@ -157,11 +166,15 @@ int16_t ads1115_read_ain0()
     return (int16_t)ads1115_read16(REG_CONVERSION);
 }
 
+//Send read command to sensors
+
 void send_command(uint8_t addr)
 {
     uint8_t cmd = 0x52; // 'R' command to read sensor data
     i2c_master_write_to_device(I2C_MASTER_PORT, addr, &cmd, 1, pdMS_TO_TICKS(100));
 }
+
+//Send any command string to sensors
 
 esp_err_t send_command_string(uint8_t addr, const char *cmd)
 {
@@ -173,16 +186,18 @@ esp_err_t send_command_string(uint8_t addr, const char *cmd)
     return i2c_master_write_to_device(I2C_MASTER_PORT, addr, buffer, len + 1, pdMS_TO_TICKS(100));
 }
 
+//Read data from sensors and put temperature in global variable
 
 void read_data(uint8_t addr)
 {
     uint8_t data[BUFFER_SIZE] = {0};
     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
-    printf("%s", (char*)data);
     if (addr == T_ADDR) {
         tempdata = atof((char*)data);
     }
 }
+
+//Read data from conductivity sensor
 
 void read_ec_data(uint8_t addr)
 {
@@ -201,13 +216,16 @@ void read_ec_data(uint8_t addr)
     }
 }
 
+//Read data from sensors into buffer
+
 void read_data_to_buffer(uint8_t addr, char *buf)
 {
     uint8_t data[BUFFER_SIZE] = {0};
     i2c_master_read_from_device(I2C_MASTER_PORT, addr, data, BUFFER_SIZE - 1, pdMS_TO_TICKS(300));
-    // strcpy(buf, (char*)data);  // store data in buf
     strcpy(buf, (char*)&data[1]);
 }
+
+//Read data from conductivity sensor into buffer
 
 void read_ec_to_buffer(uint8_t addr, char *buf)
 {
@@ -216,6 +234,8 @@ void read_ec_to_buffer(uint8_t addr, char *buf)
     // strcpy(buf, (char*)data); 
     strcpy(buf, (char*)&data[1]); // store data without first byte
 }
+
+//Parse CSV doubles from buffer
 
 static int parse_csv_doubles(const char *buf, double out[], int max_out)
 {
@@ -234,6 +254,8 @@ static int parse_csv_doubles(const char *buf, double out[], int max_out)
     }
     return i;
 }
+
+//BMS read 16-bit from 8-bit register address
 
 uint16_t bq76905_read16(uint8_t reg)
 {
@@ -267,17 +289,18 @@ uint16_t bq76905_read16(uint8_t reg)
 void app_main(void)
 {
 
-    i2c_init();
+    i2c_init(); // initialize I2C
 
-    if (!lora_init()) {
-        printf("LoRa init failed!\n");
+    if (!lora_init()) {  // initialize LoRa
+        printf("LoRa init failed!\n"); 
         while(1);
     }
-    lora_set_frequency(868e6);
-    lora_enable_crc();
-    lora_set_tx_power(14);
+    lora_set_frequency(868e6); // set frequency to 868 MHz
+    lora_enable_crc(); // enable CRC
+    lora_set_tx_power(14); // set TX power to 14 dBm
     vTaskDelay(pdMS_TO_TICKS(500)); // wait for sensor to initialize
     
+    // Buffers and variables
     char ph[BUFFER_SIZE];
     char ec[BUFFER_SIZE];
     char t[BUFFER_SIZE];
@@ -292,99 +315,101 @@ void app_main(void)
     double final_salinity;
     double final_sg;
 
-    bq_force_fets_on();
+    bq_force_fets_on(); // set FETs to auntonomous mode
 
 
     while (1)
     {
-        uint16_t cell1 = bq76905_read16(0x40);
-        
-        send_command(T_ADDR);
-        vTaskDelay(pdMS_TO_TICKS(1000)); 
-        read_data(T_ADDR);
-        snprintf(temp_cmd, sizeof(temp_cmd), "RT,%.2f", tempdata);
-        send_command_string(PH_ADDR,temp_cmd);
-        send_command_string(EC_ADDR,temp_cmd);
-        send_command_string(DO_ADDR,temp_cmd);
+    
+        send_command(T_ADDR); //send read command to temperature sensor
+        vTaskDelay(pdMS_TO_TICKS(1000)); //wait for sensor to process
+        read_data(T_ADDR);// read temperature data into global variable
+        snprintf(temp_cmd, sizeof(temp_cmd), "RT,%.2f", tempdata); // prepare temperature command for other sensors
+        send_command(T_ADDR); //send read command to temperature sensor again
+        send_command_string(PH_ADDR,temp_cmd); //send read and temperature comman to pH sensor
+        send_command_string(EC_ADDR,temp_cmd); //send read and temperature command to EC sensor
+        send_command_string(DO_ADDR,temp_cmd); //send read and temperature command to DO sensor
 
 
         vTaskDelay(pdMS_TO_TICKS(1000)); // wait for sensor to process
         
-        read_data_to_buffer(PH_ADDR, ph);
-        read_ec_to_buffer(EC_ADDR, ec);
-        read_data_to_buffer(T_ADDR, t);
-        read_data_to_buffer(DO_ADDR, do_val);
+        read_data_to_buffer(PH_ADDR, ph); // read pH data into buffer
+        read_ec_to_buffer(EC_ADDR, ec); // read EC data into buffer
+        read_data_to_buffer(T_ADDR, t); // read temperature data into buffer
+        read_data_to_buffer(DO_ADDR, do_val); // read DO data into buffer
         
-        do_val_double = strtod(do_val, NULL);
-        do_val_double_mole = do_val_double * 30.42;
+        do_val_double = strtod(do_val, NULL); // convert DO data string to double
+        do_val_double_mole = do_val_double * 30.42; // convert into micromoles per kilogram
       
-        parse_csv_doubles(ec, ec_vals, 4);
+        parse_csv_doubles(ec, ec_vals, 4); // parse EC data string into 4 doubles
 
       
      
 
-    float voltage_sum = 0.0f;
+        float voltage_sum = 0.0f; // accumulate voltage readings
+        
+       //average multiple ADC samples for turbidity
+        for (int i = 0; i < NUM_SAMPLES; i++) {
+            int16_t raw = ads1115_read_ain0();
+            float voltage = raw * 6.144f / 32767.0f;
+            voltage_sum += voltage;
+        }
 
-    for (int i = 0; i < NUM_SAMPLES; i++) {
-        int16_t raw = ads1115_read_ain0();
-        float voltage = raw * 6.144f / 32767.0f;
-        voltage_sum += voltage;
-    }
+        float voltage_avg = voltage_sum / NUM_SAMPLES;
 
-    float voltage_avg = voltage_sum / NUM_SAMPLES;
+        // Now compute turbidity using averaged voltage
+        float turbidity = 110.5f * voltage_avg * voltage_avg - 2021.0f * voltage_avg + 5362.0f;
+        if (turbidity < 0.0f) turbidity = 0.0f; // Clamp negative turbidity to zero
+        
+        //scaling of EC values
+        final_ec=ec_vals[0]*2;
+        final_tds=ec_vals[1]*2;
+        final_salinity=ec_vals[2]*2;
+        final_sg=ec_vals[3];
 
-    // Now compute turbidity using averaged voltage
-    float turbidity = 110.5f * voltage_avg * voltage_avg - 2021.0f * voltage_avg + 5362.0f;
-    if (turbidity < 0.0f) turbidity = 0.0f;
-    
-    final_ec=ec_vals[0]*2;
-    final_tds=ec_vals[1]*2;
-    final_salinity=ec_vals[2]*2;
-    final_sg=ec_vals[3]*2;
+        // prepare inputs for ML models
+        double inputs[4];
+        inputs[0] = strtod(t, NULL);        
+        inputs[1] = do_val_double_mole;    
+        inputs[2] = strtod(ph, NULL);       
+        inputs[3] = final_salinity; 
 
-  
-    double inputs[4];
-    inputs[0] = strtod(t, NULL);        
-    inputs[1] = do_val_double_mole;    
-    inputs[2] = strtod(ph, NULL);       
-    inputs[3] = final_salinity; 
-
-    
-    // call models
-    double alkalinity = score(inputs);
-    double co2       = score2(inputs);
-    uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
-    uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
-
-    float cell1_volts = ((float)cell1_raw / 65535.0f * 5.5f);
-    float cell2_volts = ((float)cell2_raw / 65535.0f * 5.5f);
-
-    int16_t current_mA = bq76905_read_current() / 5;
+        
+        // call models
+        double alkalinity = score(inputs);
+        double co2       = score2(inputs);
 
 
-        // snprintf(message, sizeof(message), "%s,%s,%s,%.3f,%.3f,%.3f,%.3f", ph, ec, t, do_val_double_mole, turbidity, alkalinity, co2);
-       snprintf(message, sizeof(message),
-         "%s,%.3f,%.3f,%.3f,%.3f,%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%x",
-         ph, final_ec, final_tds, final_salinity, final_sg, t, do_val_double_mole, turbidity, alkalinity, co2,
-         cell1_volts, cell2_volts, current_mA,cell1);
+        // read BMS cell voltages and current
+        uint16_t cell1_raw = bq76905_read_cell(BQ769_CELL1_H, BQ769_CELL1_L);
+        uint16_t cell2_raw = bq76905_read_cell(BQ769_CELL2_H, BQ769_CELL2_L);
+        int16_t current_mA = bq76905_read_current() / 5;
 
 
-        // Send via LoRa
-        lora_send_packet((uint8_t*)message, strlen(message));
-        printf("LoRa Sent -> %s\n", message);
-        vTaskDelay(pdMS_TO_TICKS(2000));
-       
-        // printf("pH: ");
-        // read_data(PH_ADDR);
-        // printf(" ");
-        // read_ec_data(EC_ADDR);
-        // printf(" ");
-        // printf("T: ");
-        // read_data(T_ADDR);
-        // printf(" ");
-        // printf("DO: ");
-        // read_data(DO_ADDR);
-        // printf("\n");
-        // vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
+        // prepare LoRa message
+        snprintf(message, sizeof(message),
+            "%s,%.3f,%.3f,%.3f,%.3f,%s,%.3f,%.3f,%.3f,%.3f,%d,%d,%d",
+            ph, final_ec, final_tds, final_salinity, final_sg, t, do_val_double_mole, turbidity, alkalinity, co2,
+            cell1_raw, cell2_raw, current_mA);
+
+
+            // Send via LoRa
+            lora_send_packet((uint8_t*)message, strlen(message));
+            printf("LoRa Sent -> %s\n", message);
+            vTaskDelay(pdMS_TO_TICKS(2000));
+        
+            // Debug prints 
+            // printf("pH: ");
+            // read_data(PH_ADDR);
+            // printf(" ");
+            // read_ec_data(EC_ADDR);
+            // printf(" ");
+            // printf("T: ");
+            // read_data(T_ADDR);
+            // printf(" ");
+            // printf("DO: ");
+            // read_data(DO_ADDR);
+            // printf("\n");
+            // vTaskDelay(pdMS_TO_TICKS(500)); // wait before next reading
     }
 }
