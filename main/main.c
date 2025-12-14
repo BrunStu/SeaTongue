@@ -357,14 +357,12 @@ void app_main(void)
 
         float voltage_avg = voltage_sum / NUM_SAMPLES;
 
-        // Now compute turbidity using averaged voltage
-        float turbidity = 110.5f * voltage_avg * voltage_avg - 2021.0f * voltage_avg + 5362.0f;
-        if (turbidity < 0.0f) turbidity = 0.0f; // Clamp negative turbidity to zero
+
         
         //scaling of EC values
-        final_ec=ec_vals[0]*2;
-        final_tds=ec_vals[1]*2;
-        final_salinity=ec_vals[2]*2;
+        final_ec=ec_vals[0];
+        final_tds=ec_vals[1];
+        final_salinity=ec_vals[2];
         final_sg=ec_vals[3];
 
         // prepare inputs for ML models
@@ -389,7 +387,7 @@ void app_main(void)
         // prepare LoRa message
         snprintf(message, sizeof(message),
             "%s,%.3f,%.3f,%.3f,%.3f,%s,%.3f,%.3f,%.3f,%.3f,%d,%d,%d",
-            ph, final_ec, final_tds, final_salinity, final_sg, t, do_val_double_mole, turbidity, alkalinity, co2,
+            ph, final_ec, final_tds, final_salinity, final_sg, t, do_val_double_mole, voltage_avg, alkalinity, co2,
             cell1_raw, cell2_raw, current_mA);
 
 
