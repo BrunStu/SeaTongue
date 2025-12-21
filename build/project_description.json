@@ -1,7 +1,7 @@
 {
     "version":            "1.1",
     "project_name":       "SeaToung",
-    "project_version":    "824d333-dirty",
+    "project_version":    "a73f25d-dirty",
     "project_path":       "C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung",
     "idf_path":           "C:/Users/plywa/esp/v5.4/esp-idf",
     "build_dir":          "C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build",
