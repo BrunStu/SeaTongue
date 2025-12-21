@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/CMakeFiles/bootloader
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/CMakeFiles/bootloader.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/CMakeFiles/bootloader-complete.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+C:/Users/plywa/OneDrive/Pulpit/esp32i2c/SeaToung/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule
